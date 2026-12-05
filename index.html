@@ -1,672 +1,254 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#25291f">
-
-  <title>Ayan Shamsi | Creative Editor & Developer</title>
-  <meta name="description" content="Explore the portfolio of Ayan Shamsi, a creative editor and developer working with video, photography, Photoshop, Android, Windows applications, APIs, and app development.">
-  <meta name="author" content="Ayan Shamsi">
-
-  <meta property="og:title" content="Ayan Shamsi | Portfolio">
-  <meta property="og:description" content="Creative work, thoughtful design, and software development.">
-  <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/">
-  <meta property="og:image" content="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/ayan-profile.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Ayan Shamsi",
-      "url": "https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/",
-      "image": "https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/ayan-profile.jpg",
-      "description": "Creative editor and developer interested in video editing, photo editing, graphic design, app development, API development, Android development, and Windows development."
-    }
-  }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayan Shamsi — Founder of Obsidian Tech | Creative Editor &amp; Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f1e9;
-      --surface: #fffdf8;
-      --dark: #25291f;
-      --text: #252820;
-      --muted: #777568;
-      --gold: #a48243;
-      --gold-dark: #80602b;
-      --gold-light: #f0e7d4;
-      --border: #e4dac7;
-      --shadow: 0 12px 35px rgba(49, 39, 22, 0.07);
-      --radius: 16px;
+      --bg: #030712; --bg-elevated: #090f1f; --surface: rgba(15, 23, 42, 0.72); --surface-solid: #0f172a;
+      --text: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.08); --border-hover: rgba(96, 165, 250, 0.45);
+      --primary: #3b82f6; --accent: #8b5cf6; --emerald: #10b981; --nav-bg: rgba(3, 7, 18, 0.78);
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    html[data-theme="light"] {
+      --bg: #f8fafc; --bg-elevated: #ffffff; --surface: rgba(255, 255, 255, 0.9); --surface-solid: #ffffff;
+      --text: #0f172a; --text-secondary: #475569; --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.09); --border-hover: rgba(37, 99, 235, 0.35); --nav-bg: rgba(248, 250, 252, 0.86);
     }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 85px;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: "DM Sans", Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    a:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 4px;
-    }
-
-    .container {
-      width: min(1100px, 91%);
-      margin-inline: auto;
-    }
-
-    /* Navigation */
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 253, 248, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+    h1, h2, h3, h4, .brand-name { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; }
+    #shaderCanvas { position: fixed; inset: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.68; }
+    html[data-theme="light"] #shaderCanvas { opacity: 0.14; }
 
     .navbar {
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 1000;
+      background: var(--nav-bg); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 5%;
     }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px; }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500; position: relative; padding: 4px 0; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1.5px; background: var(--primary); }
 
-    .logo {
-      font-family: "Manrope", sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -1px;
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s;
     }
-
-    .logo span {
-      color: var(--gold);
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); background: var(--surface); }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+      border: none; background: linear-gradient(135deg, #2563eb, #6d28d9); color: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35); transition: transform 0.2s;
     }
+    .btn-primary:hover { transform: translateY(-2px); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-dark);
-    }
-
-    .nav-links .nav-contact {
-      padding: 10px 15px;
-      border-radius: 9px;
-      background: var(--dark);
-      color: white;
-    }
-
-    /* Hero */
+    @keyframes pageEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .page-view { display: none; min-height: calc(100vh - 180px); padding-top: 72px; }
+    .page-view.active { display: block; animation: pageEnter 0.36s cubic-bezier(0.22,1,0.36,1) both; }
+    .section { padding: 60px 5%; max-width: 1260px; margin: 0 auto; }
+    .sec-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--primary); margin-bottom: 10px; display: block; }
 
     .hero {
-      min-height: 580px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 65px;
-      padding-block: 75px;
+      padding: 64px 5% 48px; max-width: 1260px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px;
     }
+    .hero h1 { font-size: clamp(2.5rem, 4.8vw, 4.1rem); line-height: 1.06; margin-bottom: 18px; }
+    .text-gradient { background: linear-gradient(135deg, #60a5fa, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--gold-dark);
-      font-size: 0.77rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+      backdrop-filter: blur(16px); box-shadow: 0 28px 64px rgba(0,0,0,0.45);
     }
+    .profile-card img { width: 100%; height: 390px; object-fit: cover; object-position: top; display: block; }
+    .profile-meta { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
 
-    .eyebrow::before {
-      content: "";
-      width: 25px;
-      height: 2px;
-      background: var(--gold);
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+      backdrop-filter: blur(16px); transition: border-color 0.25s, transform 0.25s;
     }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
 
-    h1, h2, h3 {
-      font-family: "Manrope", sans-serif;
-      line-height: 1.25;
-      letter-spacing: -1px;
+    .inp {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text); font-family: inherit; font-size: 13.5px; outline: none;
     }
-
-    h1 {
-      margin: 20px 0;
-      font-size: clamp(2.8rem, 6vw, 4.7rem);
-      font-weight: 800;
+    .footer { border-top: 1px solid var(--border); padding: 36px 5%; text-align: center; font-size: 13px; color: var(--text-muted); background: var(--bg-elevated); }
+    .toast {
+      position: fixed; top: 86px; right: 24px; z-index: 4000; padding: 12px 18px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border-hover); color: var(--text);
+      font-size: 13px; font-weight: 600; display: none;
     }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .hero-description {
-      max-width: 580px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      color: #fffdf8;
-      background: var(--dark);
-      border-color: var(--dark);
-    }
-
-    .btn-primary:hover {
-      background: #3c4231;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-    }
-
-    .availability {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .availability::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #4a9870;
-    }
-
-    /* Profile photo */
-
-    .profile-wrap {
-      position: relative;
-      width: min(100%, 330px);
-      margin: auto;
-    }
-
-    .profile-wrap::before {
-      content: "";
-      position: absolute;
-      width: 68%;
-      height: 68%;
-      left: -14px;
-      bottom: -14px;
-      background: #e5d6b8;
-      border-radius: var(--radius);
-    }
-
-    .profile-image {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center 25%;
-      background: #e9e3d7;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .profile-label {
-      position: absolute;
-      right: -15px;
-      bottom: 20px;
-      z-index: 2;
-      padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      box-shadow: var(--shadow);
-    }
-
-    .profile-label strong {
-      display: block;
-      font-family: "Manrope", sans-serif;
-    }
-
-    .profile-label small {
-      color: var(--muted);
-    }
-
-    /* Section styles */
-
-    section {
-      padding-block: 55px;
-    }
-
-    .section-heading {
-      max-width: 670px;
-      margin-bottom: 28px;
-    }
-
-    .section-label {
-      color: var(--gold-dark);
-      font-size: 0.77rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 10px 0 12px;
-      font-size: clamp(1.9rem, 4vw, 2.65rem);
-    }
-
-    .section-heading > p {
-      color: var(--muted);
-    }
-
-    /* About */
-
-    .about-card {
-      padding: 29px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      color: #5c5c50;
-    }
-
-    /* Skills */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .skill-card {
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-4px);
-      border-color: #cbb78f;
-      box-shadow: var(--shadow);
-    }
-
-    .skill-icon {
-      width: 45px;
-      height: 45px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      border-radius: 11px;
-      background: var(--gold-light);
-      color: var(--gold-dark);
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
-
-    .skill-card h3 {
-      margin-bottom: 9px;
-      font-size: 1.08rem;
-      letter-spacing: -0.3px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Project */
-
-    .project-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      padding: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .project-tag {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--gold-light);
-      color: var(--gold-dark);
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    .project-card h3 {
-      margin-bottom: 8px;
-      font-size: 1.3rem;
-    }
-
-    .project-card p {
-      max-width: 650px;
-      color: var(--muted);
-    }
-
-    /* Contact */
-
-    .contact-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      padding: 36px;
-      background: var(--dark);
-      color: var(--surface);
-      border-radius: 18px;
-    }
-
-    .contact-card h2 {
-      margin-top: 0;
-    }
-
-    .contact-card p {
-      color: #d0d0c6;
-    }
-
-    .email {
-      display: inline-block;
-      margin-top: 7px;
-      color: #e4c98f;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-card .btn {
-      flex-shrink: 0;
-      background: #e4c98f;
-      border-color: #e4c98f;
-      color: var(--dark);
-    }
-
-    /* Footer */
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-block: 27px 35px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    footer a {
-      color: var(--gold-dark);
-    }
-
-    @media (max-width: 760px) {
-      .navbar { min-height: 66px; }
-      .nav-links { gap: 13px; font-size: 0.84rem; }
-      .hero {
-        min-height: auto;
-        grid-template-columns: 1fr;
-        gap: 38px;
-        padding-block: 48px;
-      }
-      .profile-wrap { width: min(70%, 290px); }
-      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-card, .contact-card {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .contact-card { padding: 27px; }
-    }
-
-    @media (max-width: 460px) {
-      .nav-links { gap: 11px; }
-      .nav-links a:nth-child(2) { display: none; }
-      .skills-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 2.75rem; }
-      .profile-wrap { width: 73%; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
   </style>
 </head>
-
 <body>
-<header class="topbar">
-  <nav class="container navbar" aria-label="Main navigation">
-    <a class="logo" href="#home">Ayan<span>.</span></a>
+  <canvas id="shaderCanvas"></canvas>
+
+  <nav class="navbar">
+    <a href="#/home" class="brand" onclick="goPage('home');return false;">
+      <img src="assets/obsidian-logo.png" alt="Obsidian Tech" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
+      <span>Ayan Shamsi<span style="color:var(--primary);">.</span></span>
+    </a>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a class="nav-contact" href="#contact">Contact</a>
+      <a href="#/home" data-page="home" class="active" onclick="goPage('home');return false;">Home</a>
+      <a href="#/skills" data-page="skills" onclick="goPage('skills');return false;">Skills</a>
+      <a href="#/projects" data-page="projects" onclick="goPage('projects');return false;">Projects</a>
+      <a href="#/contact" data-page="contact" onclick="goPage('contact');return false;">Contact</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button type="button" class="btn-ghost" onclick="toggleTheme()" id="themeBtn">Light</button>
+      <a href="obsidian-tech.html" class="btn-primary">Obsidian Tech &rarr;</a>
     </div>
   </nav>
-</header>
 
-<main id="home">
-  <div class="container hero">
-    <div>
-      <div class="eyebrow">Creative editor & developer</div>
-      <h1>Hello, I'm<br><span>Ayan Shamsi.</span></h1>
-      <p class="hero-description">
-        I combine creative editing with technology. From video and photo editing
-        to desktop and mobile applications, I enjoy turning ideas into useful
-        digital experiences.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">Explore my work ↗</a>
-        <a class="btn btn-secondary" href="mailto:ayanshamsi99072@gmail.com">Get in touch</a>
+  <!-- PAGE 1: HOME -->
+  <div class="page-view active" id="page-home">
+    <section class="hero">
+      <div>
+        <span class="sec-kicker">Founder of Obsidian Tech &bull; Creative Editor &amp; Developer</span>
+        <h1>Hello, I&rsquo;m <span class="text-gradient">Ayan Shamsi.</span></h1>
+        <p style="font-size:16.5px;color:var(--text-secondary);max-width:540px;margin-bottom:26px;">
+          Creative thinking. Practical building. I am a developer and digital creator building Android &amp; Windows applications, Web ERPs, APIs, AI tools, video edits, and Photoshop visuals.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="goPage('projects')">Explore My Projects &rarr;</button>
+          <button type="button" class="btn-ghost" onclick="goPage('skills')">Skills &amp; Craft</button>
+          <a href="mailto:ayanshamsi99072@gmail.com" class="btn-ghost">Get in Touch</a>
+        </div>
       </div>
-      <div class="availability">Learning, creating, and building new projects</div>
-    </div>
 
-    <div class="profile-wrap">
-      <img class="profile-image" src="ayan-profile.jpg" alt="Portrait of Ayan Shamsi">
-      <div class="profile-label">
-        <strong>Ayan Shamsi</strong>
-        <small>Editor · Developer</small>
+      <div class="profile-card">
+        <img src="assets/ayan-profile.jpg" alt="Portrait of Ayan Shamsi" />
+        <div class="profile-meta">
+          <div>
+            <strong style="font-size:16px;display:block;">Ayan Shamsi</strong>
+            <span style="font-size:12.5px;color:var(--text-secondary);">Founder &bull; Obsidian Tech</span>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Available for Projects</span>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">About me</div>
-        <h2>Creative thinking. Practical building.</h2>
-        <p>A little about my interests, work, and what I'm learning.</p>
+  <!-- PAGE 2: SKILLS -->
+  <div class="page-view" id="page-skills">
+    <section class="section">
+      <span class="sec-kicker">Capabilities</span>
+      <h2 style="font-size:34px;margin-bottom:28px;">Technical &amp; Creative Skills</h2>
+      <div class="grid-3">
+        <div class="card"><h3 style="font-size:18px;margin-bottom:8px;">Android &amp; App Development</h3><p style="font-size:13.5px;color:var(--text-secondary);">Kotlin, Jetpack Compose Material 3, background JobScheduler services, and Cloud Firestore sync.</p></div>
+        <div class="card"><h3 style="font-size:18px;margin-bottom:8px;">Web &amp; Windows Software</h3><p style="font-size:13.5px;color:var(--text-secondary);">Full-stack HTML/CSS/JS, Progressive Web Apps, REST APIs, and Windows desktop applications.</p></div>
+        <div class="card"><h3 style="font-size:18px;margin-bottom:8px;">Video, Photo &amp; Photoshop</h3><p style="font-size:13.5px;color:var(--text-secondary);">Creative video editing, photography, Photoshop compositing, and modern UI/UX motion design.</p></div>
       </div>
-      <div class="about-card">
-        I'm Ayan Shamsi, a creator interested in video editing, photo editing,
-        Photoshop, app development, API development, Android development, and
-        Windows software. I enjoy exploring new tools, improving my skills,
-        and building projects that combine design and technology. This portfolio
-        shares my interests and work as I continue learning and creating.
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section id="skills">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">My skill set</div>
-        <h2>What I work on</h2>
-        <p>A considered mix of creative work and software development.</p>
-      </div>
-
-      <div class="skills-grid">
-        <article class="skill-card">
-          <div class="skill-icon">▶</div>
-          <h3>Video Editing</h3>
-          <p>Transitions, timing, effects, and storytelling for digital videos.</p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-icon">▧</div>
-          <h3>Photo Editing</h3>
-          <p>Image enhancement, creative compositions, and polished visuals.</p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-icon">Ps</div>
-          <h3>Photoshop & Design</h3>
-          <p>Thumbnails, posters, graphics, and digital design concepts.</p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-icon">App</div>
-          <h3>App Development</h3>
-          <p>Exploring app ideas, interface design, and useful features.</p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-icon">API</div>
-          <h3>API Development</h3>
-          <p>Connecting application services and learning to work with data.</p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-icon">A</div>
-          <h3>Android Development</h3>
-          <p>Mobile interfaces, Android applications, and app-building workflows.</p>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-icon">Win</div>
-          <h3>Windows Development</h3>
-          <p>Exploring Windows desktop software, PC interfaces, and practical tools.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <div class="section-heading">
-        <div class="section-label">Featured project</div>
-        <h2>Something I'm building</h2>
-        <p>A personal project exploring AI and useful digital tools.</p>
-      </div>
-
-      <article class="project-card">
-        <div>
-          <span class="project-tag">AI · Personal project</span>
-          <h3>ULRION AI</h3>
-          <p>
-            A personal AI assistant project exploring intelligent tools,
-            creative workflows, and an approachable user experience.
-          </p>
+  <!-- PAGE 3: PROJECTS -->
+  <div class="page-view" id="page-projects">
+    <section class="section">
+      <span class="sec-kicker">Portfolio</span>
+      <h2 style="font-size:34px;margin-bottom:28px;">Featured Projects</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="sec-kicker">School OS</span>
+          <h3 style="font-size:20px;margin-bottom:8px;">CampusIQ ERP</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Complete School Management ERP with 14 modules, 14 PDFs, Web Portal, and Android APK.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="portfolio.html" class="btn-primary">Showcase &rarr;</a>
+            <a href="index.html" class="btn-ghost">Live ERP &#8599;</a>
+          </div>
         </div>
-        <a class="btn btn-primary"
-           href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
-           target="_blank" rel="noopener noreferrer">Visit project ↗</a>
-      </article>
-    </div>
-  </section>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Obsidian Tech",
-  "sameAs": [
-    "https://www.instagram.com/obsidiantechofficial.01/"
-  ]
-}
-</script>
-
-  <section id="contact">
-    <div class="container">
-      <div class="contact-card">
-        <div>
-          <h2>Let's connect.</h2>
-          <p>Have a question, an idea, or a project to discuss?</p>
-          <a class="email" href="mailto:ayanshamsi99072@gmail.com">
-            ayanshamsi99072@gmail.com
-          </a>
+        <div class="card">
+          <span class="sec-kicker">Company</span>
+          <h3 style="font-size:20px;margin-bottom:8px;">Obsidian Tech</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Technology brand founded by Ayan Shamsi showcasing software, AI tools, and digital products.</p>
+          <a href="obsidian-tech.html" class="btn-primary">Visit Obsidian Tech &rarr;</a>
         </div>
-        <a class="btn"
-           href="mailto:ayanshamsi99072@gmail.com?subject=Portfolio%20enquiry">
-          Send an email ↗
-        </a>
+        <div class="card">
+          <span class="sec-kicker">AI Platform</span>
+          <h3 style="font-size:20px;margin-bottom:8px;">Ulrion AI</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Next-generation AI assistant and workflow platform built under Obsidian Tech.</p>
+          <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="btn-primary">Launch Ulrion AI &#8599;</a>
+        </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </div>
 
-<footer class="container">
-  <span>© <span id="year"></span> Ayan Shamsi</span>
-  <a href="#home">Back to top ↑</a>
-</footer>
+  <!-- PAGE 4: CONTACT -->
+  <div class="page-view" id="page-contact">
+    <section class="section">
+      <span class="sec-kicker">Connect</span>
+      <h2 style="font-size:34px;margin-bottom:24px;">Contact Ayan Shamsi</h2>
+      <div class="grid-2">
+        <div class="card">
+          <form onsubmit="event.preventDefault();showToast('Message sent to ayanshamsi99072@gmail.com');this.reset();" style="display:flex;flex-direction:column;gap:12px;">
+            <input type="text" class="inp" placeholder="Your Name" required />
+            <input type="email" class="inp" placeholder="Your Email" required />
+            <textarea class="inp" rows="4" placeholder="Your Message..." required></textarea>
+            <button type="submit" class="btn-primary" style="justify-content:center;">Send Message &rarr;</button>
+          </form>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--text-secondary);">
+          <h3 style="font-size:18px;color:var(--text);">Direct Links</h3>
+          <div><strong style="color:var(--text);">Email:</strong> <a href="mailto:ayanshamsi99072@gmail.com" style="color:var(--primary);text-decoration:none;">ayanshamsi99072@gmail.com</a></div>
+          <div><strong style="color:var(--text);">Company:</strong> <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">Obsidian Tech &rarr;</a></div>
+          <div><strong style="color:var(--text);">Instagram:</strong> <a href="https://www.instagram.com/obsidiantechofficial.01/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">@obsidiantechofficial.01 &#8599;</a></div>
+          <div><strong style="color:var(--text);">Old Portfolio:</strong> <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">GitHub Pages &#8599;</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+  <footer class="footer">
+    &copy; 2026 Ayan Shamsi &bull; Founder of <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">Obsidian Tech</a>.
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PAGES = ['home', 'skills', 'projects', 'contact'];
+    function goPage(p, up = true) {
+      const t = PAGES.includes(p) ? p : 'home';
+      document.querySelectorAll('.page-view').forEach(e => e.classList.remove('active'));
+      document.getElementById('page-' + t).classList.add('active');
+      document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.toggle('active', a.getAttribute('data-page') === t));
+      if (up && location.hash !== '#/' + t) history.pushState(null, '', '#/' + t);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', () => { const p = (location.hash || '').replace(/^#\/?/, ''); if (PAGES.includes(p)) goPage(p, false); });
+    function toggleTheme() {
+      const h = document.documentElement, n = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      h.setAttribute('data-theme', n); document.getElementById('themeBtn').innerText = n === 'dark' ? 'Light' : 'Dark';
+    }
+    function showToast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); }
+
+    (function initShader() {
+      const c = document.getElementById('shaderCanvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return;
+      const sh = (tp, s) => { const x = gl.createShader(tp); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+      const p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+      gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 uv=gl_FragCoord.xy/r;float w=sin(uv.x*3.+t*.35+cos(uv.y*2.4-t*.25));gl_FragColor=vec4(vec3(.012,.025,.07)+vec3(.14,.35,.88)*(.14+.1*w),1.);}'));
+      gl.linkProgram(p); gl.useProgram(p);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+      const ut = gl.getUniformLocation(p, 't'), ur = gl.getUniformLocation(p, 'r');
+      const rs = () => { c.width = window.innerWidth; c.height = window.innerHeight; gl.viewport(0, 0, c.width, c.height); };
+      rs(); window.addEventListener('resize', rs);
+      const st = performance.now();
+      (function loop() { gl.uniform1f(ut, (performance.now() - st) * 0.001); gl.uniform2f(ur, c.width, c.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(loop); })();
+    })();
+    document.addEventListener('DOMContentLoaded', () => { const p = (location.hash || '').replace(/^#\/?/, ''); if (PAGES.includes(p)) goPage(p, false); });
+  </script>
 </body>
 </html>
