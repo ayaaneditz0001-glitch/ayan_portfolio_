@@ -1,110 +1,415 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayan Shamsi — Founder of Obsidian Tech | Creative Editor &amp; Developer</title>
+  <meta name="theme-color" content="#030712" />
+  <meta name="description" content="Ayan Shamsi — Founder of Obsidian Tech, App Developer, Backend Developer, Web Developer, UI Designer and Creative Editor." />
+  <title>Ayan Shamsi — Founder of Obsidian Tech | Developer & Creative Editor</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #030712; --bg-elevated: #090f1f; --surface: rgba(15, 23, 42, 0.72); --surface-solid: #0f172a;
-      --text: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
-      --border: rgba(255, 255, 255, 0.08); --border-hover: rgba(96, 165, 250, 0.45);
-      --primary: #3b82f6; --accent: #8b5cf6; --emerald: #10b981; --nav-bg: rgba(3, 7, 18, 0.78);
+      --bg: #030712;
+      --bg-elevated: #090f1f;
+      --surface: rgba(15,23,42,.72);
+      --surface-solid: #0f172a;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(255,255,255,.08);
+      --border-hover: rgba(96,165,250,.45);
+      --primary: #3b82f6;
+      --accent: #8b5cf6;
+      --emerald: #10b981;
+      --nav-bg: rgba(3,7,18,.78);
     }
+
     html[data-theme="light"] {
-      --bg: #f8fafc; --bg-elevated: #ffffff; --surface: rgba(255, 255, 255, 0.9); --surface-solid: #ffffff;
-      --text: #0f172a; --text-secondary: #475569; --text-muted: #64748b;
-      --border: rgba(15, 23, 42, 0.09); --border-hover: rgba(37, 99, 235, 0.35); --nav-bg: rgba(248, 250, 252, 0.86);
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255,255,255,.9);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: rgba(15,23,42,.09);
+      --border-hover: rgba(37,99,235,.35);
+      --nav-bg: rgba(248,250,252,.86);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
-    h1, h2, h3, h4, .brand-name { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; }
-    #shaderCanvas { position: fixed; inset: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.68; }
-    html[data-theme="light"] #shaderCanvas { opacity: 0.14; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -.03em;
+    }
+
+    #shaderCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .68;
+    }
+
+    html[data-theme="light"] #shaderCanvas {
+      opacity: .14;
+    }
 
     .navbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 1000;
-      background: var(--nav-bg); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px; }
-    .nav-links { display: flex; gap: 26px; }
-    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500; position: relative; padding: 4px 0; }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-links a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1.5px; background: var(--primary); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--primary);
+    }
 
     .btn-ghost {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
-      border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
-      font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
     }
-    .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); background: var(--surface); }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
-      border: none; background: linear-gradient(135deg, #2563eb, #6d28d9); color: #fff;
-      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35); transition: transform 0.2s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); }
 
-    @keyframes pageEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    .page-view { display: none; min-height: calc(100vh - 180px); padding-top: 72px; }
-    .page-view.active { display: block; animation: pageEnter 0.36s cubic-bezier(0.22,1,0.36,1) both; }
-    .section { padding: 60px 5%; max-width: 1260px; margin: 0 auto; }
-    .sec-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--primary); margin-bottom: 10px; display: block; }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg,#2563eb,#6d28d9);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37,99,235,.35);
+      transition: transform .2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-view {
+      display: none;
+      min-height: calc(100vh - 180px);
+      padding-top: 72px;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageEnter .36s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .section {
+      padding: 60px 5%;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: block;
+    }
 
     .hero {
-      padding: 64px 5% 48px; max-width: 1260px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px;
+      padding: 64px 5% 48px;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 48px;
     }
-    .hero h1 { font-size: clamp(2.5rem, 4.8vw, 4.1rem); line-height: 1.06; margin-bottom: 18px; }
-    .text-gradient { background: linear-gradient(135deg, #60a5fa, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .hero h1 {
+      font-size: clamp(2.5rem,4.8vw,4.1rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg,#60a5fa,#a78bfa,#34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .profile-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
-      backdrop-filter: blur(16px); box-shadow: 0 28px 64px rgba(0,0,0,0.45);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 28px 64px rgba(0,0,0,.45);
     }
-    .profile-card img { width: 100%; height: 390px; object-fit: cover; object-position: top; display: block; }
-    .profile-meta { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
-      backdrop-filter: blur(16px); transition: border-color 0.25s, transform 0.25s;
+    .profile-card img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
-    .card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+
+    .profile-meta {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(310px,1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      backdrop-filter: blur(16px);
+      transition: border-color .25s, transform .25s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
 
     .inp {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg-elevated); color: var(--text); font-family: inherit; font-size: 13.5px; outline: none;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
     }
-    .footer { border-top: 1px solid var(--border); padding: 36px 5%; text-align: center; font-size: 13px; color: var(--text-muted); background: var(--bg-elevated); }
+
+    .inp:focus {
+      border-color: var(--primary);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 5%;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+    }
+
     .toast {
-      position: fixed; top: 86px; right: 24px; z-index: 4000; padding: 12px 18px; border-radius: 10px;
-      background: var(--surface-solid); border: 1px solid var(--border-hover); color: var(--text);
-      font-size: 13px; font-weight: 600; display: none;
+      position: fixed;
+      top: 86px;
+      right: 24px;
+      z-index: 4000;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
     }
-    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem,9vw,4rem);
+      }
+
+      .profile-card {
+        max-width: 520px;
+        width: 100%;
+        margin: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 0 4%;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      .navbar .btn-primary {
+        padding: 9px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 48px 5% 35px;
+      }
+
+      .profile-card img {
+        height: 330px;
+      }
+
+      .profile-meta {
+        padding: 15px;
+      }
+
+      .section {
+        padding: 45px 5%;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
+
 <body>
   <canvas id="shaderCanvas"></canvas>
 
+  <!-- NAVIGATION -->
   <nav class="navbar">
     <a href="#/home" class="brand" onclick="goPage('home');return false;">
-      <img src="assets/obsidian-logo.png" alt="Obsidian Tech" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
+      <img
+        src="assets/obsidian-logo.png"
+        alt="Obsidian Tech"
+        style="width:32px;height:32px;border-radius:8px;object-fit:cover;"
+      />
       <span>Ayan Shamsi<span style="color:var(--primary);">.</span></span>
     </a>
+
     <div class="nav-links">
       <a href="#/home" data-page="home" class="active" onclick="goPage('home');return false;">Home</a>
       <a href="#/skills" data-page="skills" onclick="goPage('skills');return false;">Skills</a>
       <a href="#/projects" data-page="projects" onclick="goPage('projects');return false;">Projects</a>
       <a href="#/contact" data-page="contact" onclick="goPage('contact');return false;">Contact</a>
     </div>
+
     <div style="display:flex;gap:10px;align-items:center;">
       <button type="button" class="btn-ghost" onclick="toggleTheme()" id="themeBtn">Light</button>
       <a href="obsidian-tech.html" class="btn-primary">Obsidian Tech &rarr;</a>
@@ -114,41 +419,99 @@
   <!-- PAGE 1: HOME -->
   <div class="page-view active" id="page-home">
     <section class="hero">
+
       <div>
-        <span class="sec-kicker">Founder of Obsidian Tech &bull; Creative Editor &amp; Developer</span>
-        <h1>Hello, I&rsquo;m <span class="text-gradient">Ayan Shamsi.</span></h1>
+        <span class="sec-kicker">
+          Founder of Obsidian Tech &bull; Creative Editor &amp; Developer
+        </span>
+
+        <h1>
+          Hello, I'm <span class="text-gradient">Ayan Shamsi.</span>
+        </h1>
+
         <p style="font-size:16.5px;color:var(--text-secondary);max-width:540px;margin-bottom:26px;">
           Creative thinking. Practical building. I am a developer and digital creator building Android &amp; Windows applications, Web ERPs, APIs, AI tools, video edits, and Photoshop visuals.
         </p>
+
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button type="button" class="btn-primary" onclick="goPage('projects')">Explore My Projects &rarr;</button>
-          <button type="button" class="btn-ghost" onclick="goPage('skills')">Skills &amp; Craft</button>
-          <a href="mailto:ayanshamsi99072@gmail.com" class="btn-ghost">Get in Touch</a>
+          <button type="button" class="btn-primary" onclick="goPage('projects')">
+            Explore My Projects &rarr;
+          </button>
+
+          <button type="button" class="btn-ghost" onclick="goPage('skills')">
+            Skills &amp; Craft
+          </button>
+
+          <a href="mailto:ayanshamsi99072@gmail.com" class="btn-ghost">
+            Get in Touch
+          </a>
         </div>
       </div>
 
+      <!-- UPDATED GITHUB PROFILE IMAGE -->
       <div class="profile-card">
-        <img src="assets/ayan-profile.jpg" alt="Portrait of Ayan Shamsi" />
+        <img
+          src="https://raw.githubusercontent.com/ayaaneditz0001-glitch/ayan_portfolio_/main/ayan-profile.jpg"
+          alt="Ayan Shamsi - Profile Photo"
+          loading="eager"
+          onerror="this.onerror=null;this.src='assets/ayan-profile.jpg';"
+        />
+
         <div class="profile-meta">
           <div>
             <strong style="font-size:16px;display:block;">Ayan Shamsi</strong>
-            <span style="font-size:12.5px;color:var(--text-secondary);">Founder &bull; Obsidian Tech</span>
+            <span style="font-size:12.5px;color:var(--text-secondary);">
+              Founder &bull; Obsidian Tech
+            </span>
           </div>
-          <span style="font-size:12px;font-weight:700;color:var(--emerald);">Available for Projects</span>
+
+          <span style="font-size:12px;font-weight:700;color:var(--emerald);">
+            Available for Projects
+          </span>
         </div>
       </div>
+
     </section>
   </div>
 
   <!-- PAGE 2: SKILLS -->
   <div class="page-view" id="page-skills">
     <section class="section">
+
       <span class="sec-kicker">Capabilities</span>
-      <h2 style="font-size:34px;margin-bottom:28px;">Technical &amp; Creative Skills</h2>
+      <h2 style="font-size:34px;margin-bottom:28px;">
+        Technical &amp; Creative Skills
+      </h2>
+
       <div class="grid-3">
-        <div class="card"><h3 style="font-size:18px;margin-bottom:8px;">Android &amp; App Development</h3><p style="font-size:13.5px;color:var(--text-secondary);">Kotlin, Jetpack Compose Material 3, background JobScheduler services, and Cloud Firestore sync.</p></div>
-        <div class="card"><h3 style="font-size:18px;margin-bottom:8px;">Web &amp; Windows Software</h3><p style="font-size:13.5px;color:var(--text-secondary);">Full-stack HTML/CSS/JS, Progressive Web Apps, REST APIs, and Windows desktop applications.</p></div>
-        <div class="card"><h3 style="font-size:18px;margin-bottom:8px;">Video, Photo &amp; Photoshop</h3><p style="font-size:13.5px;color:var(--text-secondary);">Creative video editing, photography, Photoshop compositing, and modern UI/UX motion design.</p></div>
+
+        <div class="card">
+          <h3 style="font-size:18px;margin-bottom:8px;">
+            Android &amp; App Development
+          </h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">
+            Kotlin, Jetpack Compose Material 3, background JobScheduler services, and Cloud Firestore sync.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px;margin-bottom:8px;">
+            Web &amp; Windows Software
+          </h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">
+            Full-stack HTML/CSS/JS, Progressive Web Apps, REST APIs, and Windows desktop applications.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px;margin-bottom:8px;">
+            Video, Photo &amp; Photoshop
+          </h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);">
+            Creative video editing, photography, Photoshop compositing, and modern UI/UX motion design.
+          </p>
+        </div>
+
       </div>
     </section>
   </div>
@@ -156,30 +519,54 @@
   <!-- PAGE 3: PROJECTS -->
   <div class="page-view" id="page-projects">
     <section class="section">
+
       <span class="sec-kicker">Portfolio</span>
-      <h2 style="font-size:34px;margin-bottom:28px;">Featured Projects</h2>
+      <h2 style="font-size:34px;margin-bottom:28px;">
+        Featured Projects
+      </h2>
+
       <div class="grid-3">
+
         <div class="card">
           <span class="sec-kicker">School OS</span>
           <h3 style="font-size:20px;margin-bottom:8px;">CampusIQ ERP</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Complete School Management ERP with 14 modules, 14 PDFs, Web Portal, and Android APK.</p>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
+            Complete School Management ERP with 14 modules, 14 PDFs, Web Portal, and Android APK.
+          </p>
+
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="portfolio.html" class="btn-primary">Showcase &rarr;</a>
             <a href="index.html" class="btn-ghost">Live ERP &#8599;</a>
           </div>
         </div>
+
         <div class="card">
           <span class="sec-kicker">Company</span>
           <h3 style="font-size:20px;margin-bottom:8px;">Obsidian Tech</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Technology brand founded by Ayan Shamsi showcasing software, AI tools, and digital products.</p>
-          <a href="obsidian-tech.html" class="btn-primary">Visit Obsidian Tech &rarr;</a>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
+            Technology brand founded by Ayan Shamsi showcasing software, AI tools, and digital products.
+          </p>
+          <a href="obsidian-tech.html" class="btn-primary">
+            Visit Obsidian Tech &rarr;
+          </a>
         </div>
+
         <div class="card">
           <span class="sec-kicker">AI Platform</span>
           <h3 style="font-size:20px;margin-bottom:8px;">Ulrion AI</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Next-generation AI assistant and workflow platform built under Obsidian Tech.</p>
-          <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="btn-primary">Launch Ulrion AI &#8599;</a>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
+            Next-generation AI assistant and workflow platform built under Obsidian Tech.
+          </p>
+          <a
+            href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary"
+          >
+            Launch Ulrion AI &#8599;
+          </a>
         </div>
+
       </div>
     </section>
   </div>
@@ -187,68 +574,228 @@
   <!-- PAGE 4: CONTACT -->
   <div class="page-view" id="page-contact">
     <section class="section">
+
       <span class="sec-kicker">Connect</span>
-      <h2 style="font-size:34px;margin-bottom:24px;">Contact Ayan Shamsi</h2>
+      <h2 style="font-size:34px;margin-bottom:24px;">
+        Contact Ayan Shamsi
+      </h2>
+
       <div class="grid-2">
+
         <div class="card">
-          <form onsubmit="event.preventDefault();showToast('Message sent to ayanshamsi99072@gmail.com');this.reset();" style="display:flex;flex-direction:column;gap:12px;">
-            <input type="text" class="inp" placeholder="Your Name" required />
-            <input type="email" class="inp" placeholder="Your Email" required />
-            <textarea class="inp" rows="4" placeholder="Your Message..." required></textarea>
-            <button type="submit" class="btn-primary" style="justify-content:center;">Send Message &rarr;</button>
+          <form
+            action="mailto:ayanshamsi99072@gmail.com"
+            method="post"
+            enctype="text/plain"
+            style="display:flex;flex-direction:column;gap:12px;"
+          >
+            <input type="text" name="name" class="inp" placeholder="Your Name" required />
+            <input type="email" name="email" class="inp" placeholder="Your Email" required />
+            <textarea name="message" class="inp" rows="4" placeholder="Your Message..." required></textarea>
+            <button type="submit" class="btn-primary" style="justify-content:center;">
+              Send Message &rarr;
+            </button>
           </form>
         </div>
+
         <div class="card" style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--text-secondary);">
+
           <h3 style="font-size:18px;color:var(--text);">Direct Links</h3>
-          <div><strong style="color:var(--text);">Email:</strong> <a href="mailto:ayanshamsi99072@gmail.com" style="color:var(--primary);text-decoration:none;">ayanshamsi99072@gmail.com</a></div>
-          <div><strong style="color:var(--text);">Company:</strong> <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">Obsidian Tech &rarr;</a></div>
-          <div><strong style="color:var(--text);">Instagram:</strong> <a href="https://www.instagram.com/obsidiantechofficial.01/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">@obsidiantechofficial.01 &#8599;</a></div>
-          <div><strong style="color:var(--text);">Old Portfolio:</strong> <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:none;">GitHub Pages &#8599;</a></div>
+
+          <div>
+            <strong style="color:var(--text);">Email:</strong>
+            <a href="mailto:ayanshamsi99072@gmail.com" style="color:var(--primary);text-decoration:none;">
+              ayanshamsi99072@gmail.com
+            </a>
+          </div>
+
+          <div>
+            <strong style="color:var(--text);">Company:</strong>
+            <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">
+              Obsidian Tech &rarr;
+            </a>
+          </div>
+
+          <div>
+            <strong style="color:var(--text);">Instagram:</strong>
+            <a
+              href="https://www.instagram.com/obsidiantechofficial.01/"
+              target="_blank"
+              rel="noopener"
+              style="color:var(--primary);text-decoration:none;"
+            >
+              @obsidiantechofficial.01 &#8599;
+            </a>
+          </div>
+
+          <div>
+            <strong style="color:var(--text);">GitHub Portfolio:</strong>
+            <a
+              href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
+              target="_blank"
+              rel="noopener"
+              style="color:var(--primary);text-decoration:none;"
+            >
+              GitHub Pages &#8599;
+            </a>
+          </div>
+
         </div>
       </div>
     </section>
   </div>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    &copy; 2026 Ayan Shamsi &bull; Founder of <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">Obsidian Tech</a>.
+    &copy; 2026 Ayan Shamsi &bull; Founder of
+    <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">
+      Obsidian Tech
+    </a>.
   </footer>
 
   <div class="toast" id="toast"></div>
 
+  <!-- JAVASCRIPT -->
   <script>
     const PAGES = ['home', 'skills', 'projects', 'contact'];
+
     function goPage(p, up = true) {
       const t = PAGES.includes(p) ? p : 'home';
-      document.querySelectorAll('.page-view').forEach(e => e.classList.remove('active'));
+
+      document.querySelectorAll('.page-view').forEach(e =>
+        e.classList.remove('active')
+      );
+
       document.getElementById('page-' + t).classList.add('active');
-      document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.toggle('active', a.getAttribute('data-page') === t));
-      if (up && location.hash !== '#/' + t) history.pushState(null, '', '#/' + t);
+
+      document.querySelectorAll('.nav-links a[data-page]').forEach(a =>
+        a.classList.toggle('active', a.getAttribute('data-page') === t)
+      );
+
+      if (up && location.hash !== '#/' + t) {
+        history.pushState(null, '', '#/' + t);
+      }
+
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    window.addEventListener('hashchange', () => { const p = (location.hash || '').replace(/^#\/?/, ''); if (PAGES.includes(p)) goPage(p, false); });
-    function toggleTheme() {
-      const h = document.documentElement, n = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      h.setAttribute('data-theme', n); document.getElementById('themeBtn').innerText = n === 'dark' ? 'Light' : 'Dark';
-    }
-    function showToast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); }
 
+    window.addEventListener('hashchange', () => {
+      const p = (location.hash || '').replace(/^#\/?/, '');
+      if (PAGES.includes(p)) goPage(p, false);
+    });
+
+    function toggleTheme() {
+      const h = document.documentElement;
+
+      const n = h.getAttribute('data-theme') === 'dark'
+        ? 'light'
+        : 'dark';
+
+      h.setAttribute('data-theme', n);
+
+      document.getElementById('themeBtn').innerText =
+        n === 'dark' ? 'Light' : 'Dark';
+
+      document.querySelector('meta[name="theme-color"]')
+        .setAttribute('content', n === 'dark' ? '#030712' : '#f8fafc');
+    }
+
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.innerText = m;
+      t.style.display = 'block';
+
+      setTimeout(() => {
+        t.style.display = 'none';
+      }, 2600);
+    }
+
+    // Animated WebGL background
     (function initShader() {
-      const c = document.getElementById('shaderCanvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      const c = document.getElementById('shaderCanvas');
+      const gl = c.getContext('webgl') ||
+                 c.getContext('experimental-webgl');
+
       if (!gl) return;
-      const sh = (tp, s) => { const x = gl.createShader(tp); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+
+      const sh = (tp, s) => {
+        const x = gl.createShader(tp);
+        gl.shaderSource(x, s);
+        gl.compileShader(x);
+        return x;
+      };
+
       const p = gl.createProgram();
-      gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
-      gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 uv=gl_FragCoord.xy/r;float w=sin(uv.x*3.+t*.35+cos(uv.y*2.4-t*.25));gl_FragColor=vec4(vec3(.012,.025,.07)+vec3(.14,.35,.88)*(.14+.1*w),1.);}'));
-      gl.linkProgram(p); gl.useProgram(p);
-      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-      const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-      const ut = gl.getUniformLocation(p, 't'), ur = gl.getUniformLocation(p, 'r');
-      const rs = () => { c.width = window.innerWidth; c.height = window.innerHeight; gl.viewport(0, 0, c.width, c.height); };
-      rs(); window.addEventListener('resize', rs);
+
+      gl.attachShader(
+        p,
+        sh(
+          gl.VERTEX_SHADER,
+          'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
+        )
+      );
+
+      gl.attachShader(
+        p,
+        sh(
+          gl.FRAGMENT_SHADER,
+          'precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 uv=gl_FragCoord.xy/r;float w=sin(uv.x*3.+t*.35+cos(uv.y*2.4-t*.25));gl_FragColor=vec4(vec3(.012,.025,.07)+vec3(.14,.35,.88)*(.14+.1*w),1.);}'
+        )
+      );
+
+      gl.linkProgram(p);
+
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+
+      gl.useProgram(p);
+
+      const b = gl.createBuffer();
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1,-1,1,-1,-1,1,1,1]),
+        gl.STATIC_DRAW
+      );
+
+      const l = gl.getAttribLocation(p, 'p');
+
+      gl.enableVertexAttribArray(l);
+      gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+
+      const ut = gl.getUniformLocation(p, 't');
+      const ur = gl.getUniformLocation(p, 'r');
+
+      const rs = () => {
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        gl.viewport(0, 0, c.width, c.height);
+      };
+
+      rs();
+      window.addEventListener('resize', rs);
+
       const st = performance.now();
-      (function loop() { gl.uniform1f(ut, (performance.now() - st) * 0.001); gl.uniform2f(ur, c.width, c.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(loop); })();
+
+      function loop() {
+        gl.uniform1f(ut, (performance.now() - st) * .001);
+        gl.uniform2f(ur, c.width, c.height);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(loop);
+      }
+
+      loop();
     })();
-    document.addEventListener('DOMContentLoaded', () => { const p = (location.hash || '').replace(/^#\/?/, ''); if (PAGES.includes(p)) goPage(p, false); });
+
+    // Open the correct page when the website loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const p = (location.hash || '').replace(/^#\/?/, '');
+
+      if (PAGES.includes(p)) {
+        goPage(p, false);
+      }
+    });
   </script>
 </body>
 </html>
