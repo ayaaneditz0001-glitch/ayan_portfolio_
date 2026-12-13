@@ -1,801 +1,1152 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#030712" />
-  <meta name="description" content="Ayan Shamsi — Founder of Obsidian Tech, App Developer, Backend Developer, Web Developer, UI Designer and Creative Editor." />
-  <title>Ayan Shamsi — Founder of Obsidian Tech | Developer & Creative Editor</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080a" />
+  <title>Ayan Shamsi — Obsidian Tech | Bespoke Editorial Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
-      --bg: #030712;
-      --bg-elevated: #090f1f;
-      --surface: rgba(15,23,42,.72);
-      --surface-solid: #0f172a;
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --border: rgba(255,255,255,.08);
-      --border-hover: rgba(96,165,250,.45);
-      --primary: #3b82f6;
-      --accent: #8b5cf6;
-      --emerald: #10b981;
-      --nav-bg: rgba(3,7,18,.78);
+      --bg: #08080a;
+      --bg-elev: #101014;
+      --ink: #f3f1ec;
+      --ink-muted: #8e8d8a;
+      --line: rgba(243, 241, 236, 0.12);
+      --line-strong: rgba(243, 241, 236, 0.28);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.22);
+      --accent-glow: 0 0 18px rgba(37, 99, 235, 0.8), 0 0 38px rgba(56, 189, 248, 0.45);
+      --gutter: clamp(18px, 4.5vw, 56px);
+      --nav-h: clamp(60px, 6vw, 72px);
     }
 
     html[data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elevated: #ffffff;
-      --surface: rgba(255,255,255,.9);
-      --surface-solid: #ffffff;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border: rgba(15,23,42,.09);
-      --border-hover: rgba(37,99,235,.35);
-      --nav-bg: rgba(248,250,252,.86);
+      --bg: #ffffff;
+      --bg-elev: #f0fdf4;
+      --ink: #052e16;
+      --ink-muted: #15803d;
+      --line: rgba(22, 163, 74, 0.18);
+      --line-strong: rgba(22, 163, 74, 0.38);
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.14);
+      --accent-glow: 0 0 18px rgba(34, 197, 94, 0.55);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
       overflow-x: hidden;
-      transition: background .3s, color .3s;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s ease, color 0.4s ease;
     }
 
-    h1, h2, h3, h4, .brand-name {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -.03em;
+    /* Subtle Paper/Film Grain Overlay & WebGL Fluid Canvas */
+    #fluidCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none; opacity: 0.38;
+    }
+    html[data-theme="light"] #fluidCanvas { opacity: 0.12; }
+    .grain-overlay {
+      position: fixed; inset: 0; z-index: 900; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    #shaderCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .68;
+    /* Preloader Curtain */
+    .preloader {
+      position: fixed; inset: 0; z-index: 950;
+      background: #08080a; color: #f3f1ec;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(24px, 5vw, 56px);
+    }
+    .preloader-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(4rem, 14vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
     }
 
-    html[data-theme="light"] #shaderCanvas {
-      opacity: .14;
+    /* Contextual Custom Cursor */
+    .cursor-pill {
+      position: fixed; top: 0; left: 0; z-index: 920; pointer-events: none;
+      transform: translate(-50%, -50%);
+      width: 12px; height: 12px; border-radius: 999px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600;
+      color: #fff; letter-spacing: 0.08em; white-space: nowrap;
+      opacity: 0;
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, background 0.2s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-pill.visible { opacity: 1; }
+      .cursor-pill.labeled { width: auto; height: 34px; padding: 0 14px; background: var(--ink); color: var(--bg); }
     }
 
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 72px;
-      z-index: 1000;
-      background: var(--nav-bg);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5%;
+    /* Top Architectural Header */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: calc(var(--nav-h) + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) var(--gutter) 0;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .scroll-line {
+      position: absolute; bottom: -1px; left: 0; height: 2px; width: 0%;
+      background: var(--accent);
+      box-shadow: var(--accent-glow);
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 18px;
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .brand img {
+      width: 30px; height: 30px; border-radius: 6px; object-fit: cover;
+      border: 1px solid var(--line-strong);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 26px;
+    .top-nav { display: flex; align-items: center; gap: 26px; }
+    .top-nav a {
+      text-decoration: none; color: var(--ink-muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .top-nav a:hover { color: var(--ink); }
+
+    .top-meta { display: flex; align-items: center; gap: 10px; }
+    .mono-btn {
+      background: transparent; border: 1px solid var(--line-strong);
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; padding: 7px 12px; border-radius: 999px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mono-btn:hover { background: var(--ink); color: var(--bg); }
+
+    .hamburger-btn { display: none; }
+
+    /* Mobile Drawer */
+    .drawer-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 190;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .drawer-bg.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 85vw);
+      background: var(--bg-elev); border-left: 1px solid var(--line-strong);
+      z-index: 200; padding: calc(24px + env(safe-area-inset-top)) 24px 32px;
+      display: flex; flex-direction: column; gap: 18px;
+      transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer a {
+      text-decoration: none; color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.1rem; font-weight: 600;
+      border-bottom: 1px solid var(--line); padding-bottom: 10px;
     }
 
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      position: relative;
-      padding: 4px 0;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text);
-    }
-
-    .nav-links a.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 1.5px;
-      background: var(--primary);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all .2s;
-    }
-
-    .btn-ghost:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-      background: var(--surface);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg,#2563eb,#6d28d9);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 8px 24px rgba(37,99,235,.35);
-      transition: transform .2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-    }
-
-    @keyframes pageEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .page-view {
-      display: none;
-      min-height: calc(100vh - 180px);
-      padding-top: 72px;
-    }
-
-    .page-view.active {
-      display: block;
-      animation: pageEnter .36s cubic-bezier(.22,1,.36,1) both;
-    }
-
+    /* Sections Shared */
     .section {
-      padding: 60px 5%;
-      max-width: 1260px;
-      margin: 0 auto;
+      padding: clamp(72px, 10vw, 140px) var(--gutter);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    }
+    .eyebrow::before {
+      content: ""; width: 24px; height: 1px; background: var(--accent);
+      box-shadow: var(--accent-glow);
     }
 
-    .sec-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--primary);
-      margin-bottom: 10px;
-      display: block;
-    }
-
+    /* 01. ASYMMETRIC HERO */
     .hero {
-      padding: 64px 5% 48px;
-      max-width: 1260px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      gap: 48px;
+      min-height: 100svh;
+      padding: calc(var(--nav-h) + env(safe-area-inset-top) + clamp(32px, 6vw, 72px)) var(--gutter) clamp(48px, 6vw, 80px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
-
-    .hero h1 {
-      font-size: clamp(2.5rem,4.8vw,4.1rem);
-      line-height: 1.06;
-      margin-bottom: 18px;
+    .hero-top-grid {
+      display: grid; grid-template-columns: 1.35fr 0.65fr;
+      gap: clamp(28px, 5vw, 64px); align-items: end;
     }
-
-    .text-gradient {
-      background: linear-gradient(135deg,#60a5fa,#a78bfa,#34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(3.3rem, 8.8vw, 8.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
     }
+    .hero-h1 em { font-style: italic; color: var(--accent); text-shadow: var(--accent-glow); }
+    .line-mask { overflow: hidden; display: block; }
+    .line-inner { display: block; }
 
-    .profile-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+    .hero-meta-col {
+      display: flex; flex-direction: column; gap: 20px;
+      padding-bottom: 12px;
+    }
+    .hero-portrait-wrap {
+      width: min(260px, 100%); aspect-ratio: 4 / 4.8;
+      overflow: hidden; border: 1px solid var(--line-strong);
+      position: relative;
+    }
+    .hero-portrait {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.16);
+      will-change: transform;
+    }
+    .hero-bottom-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 20px; padding-top: 32px; border-top: 1px solid var(--line); margin-top: 40px;
+    }
+    .hero-lead { max-width: 48ch; color: var(--ink-muted); font-size: clamp(0.98rem, 1.3vw, 1.12rem); }
+    .hero-lead strong { color: var(--ink); font-weight: 600; }
+
+    /* 02. MANIFESTO & SPLIT-FLAP */
+    .manifesto-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.1rem, 5vw, 4.4rem);
+      line-height: 1.08; max-width: 28ch;
+      letter-spacing: -0.02em;
+    }
+    .flip-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line);
+    }
+    .flip-cells { display: flex; flex-wrap: wrap; gap: 4px; }
+    .flap {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+      padding: 6px 9px; background: var(--bg-elev); border: 1px solid var(--line-strong);
+      min-width: 24px; text-align: center; transition: transform 0.25s ease;
+    }
+    .flap.flip { transform: rotateX(90deg); }
+
+    /* 03. PINNED HORIZONTAL GALLERY (SELECTED WORKS) */
+    .works-pin-section {
       overflow: hidden;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 28px 64px rgba(0,0,0,.45);
+      border-bottom: 1px solid var(--line);
+    }
+    .works-header {
+      padding: clamp(56px, 8vw, 96px) var(--gutter) 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    }
+    .works-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      line-height: 0.98; font-weight: 600;
+    }
+    .works-track {
+      display: flex; gap: clamp(20px, 3vw, 40px);
+      padding: 20px var(--gutter) clamp(64px, 8vw, 100px);
+      width: max-content;
+    }
+    .work-panel {
+      width: min(78vw, 620px);
+      flex-shrink: 0;
+      background: var(--bg-elev);
+      border: 1px solid var(--line-strong);
+      padding: clamp(22px, 3vw, 36px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 24px;
+      transition: border-color 0.3s ease;
+    }
+    .work-panel:hover { border-color: var(--accent); }
+    .work-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+    .work-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; margin: 10px 0;
+    }
+    .work-desc { color: var(--ink-muted); font-size: 0.96rem; max-width: 44ch; }
+    .work-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px; border-top: 1px solid var(--line);
+    }
+    .work-link {
+      text-decoration: none; color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+    .work-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--accent-glow); }
+
+    /* 04. CAPABILITIES INDEX (INTERACTIVE ROWS) */
+    .cap-row {
+      display: grid; grid-template-columns: 80px 1.2fr 1fr 90px;
+      align-items: center; gap: 20px;
+      padding: clamp(22px, 3vw, 34px) 0;
+      border-top: 1px solid var(--line);
+      transition: padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    }
+    .cap-row:last-child { border-bottom: 1px solid var(--line); }
+    .cap-row:hover { padding-left: 14px; border-top-color: var(--accent); }
+    .cap-idx { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-muted); }
+    .cap-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    .cap-detail { color: var(--ink-muted); font-size: 0.9rem; }
+    .cap-pct { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; text-align: right; color: var(--accent); text-shadow: var(--accent-glow); }
+
+    /* 05. PROCESS TIMELINE */
+    .timeline-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .milestone {
+      padding: 26px; background: var(--bg-elev); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .milestone-step { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); text-shadow: var(--accent-glow); }
+    .milestone h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.85rem; font-weight: 600; }
+    .milestone p { color: var(--ink-muted); font-size: 0.9rem; }
+
+    /* 06. SCROLL-SCRUBBED DEVICE STAGE */
+    .stage-wrap { perspective: 1400px; }
+    .stage-frame {
+      background: var(--bg-elev); border: 1px solid var(--line-strong);
+      padding: clamp(24px, 4vw, 52px);
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center;
+      transform-origin: center center;
     }
 
-    .profile-card img {
-      width: 100%;
-      height: 390px;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
+    /* 07. MONUMENTAL FOOTER */
+    .footer-sec {
+      padding: clamp(72px, 10vw, 130px) var(--gutter) calc(40px + env(safe-area-inset-bottom));
+    }
+    .footer-big {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.7rem, 7vw, 6.5rem);
+      line-height: 0.96; margin-bottom: 36px;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .contact-btn {
+      background: transparent; border: none; color: var(--ink); text-align: left;
+      font-family: inherit; cursor: pointer; padding: 8px 0;
+    }
+    .contact-label {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+    .contact-val { font-size: 1.05rem; font-weight: 600; transition: color 0.2s ease; }
+    .contact-btn:hover .contact-val { color: var(--accent); }
+
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--ink-muted);
     }
 
-    .profile-meta {
-      padding: 18px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-top: 1px solid var(--border);
+    /* True Three.js WebGL 3D Stage */
+    .cube-stage {
+      width: 100%; height: clamp(260px, 34vw, 340px);
+      position: relative; user-select: none; touch-action: none; cursor: grab;
+      margin-top: 24px;
     }
+    .cube-stage:active { cursor: grabbing; }
+    #threeLab { width: 100%; height: 100%; display: block; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-      gap: 20px;
+    /* Expandable Case-Study Drawer */
+    .case-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px);
+      z-index: 930; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
+    .case-bg.open { opacity: 1; pointer-events: auto; }
+    .case-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 92vw);
+      background: var(--bg-elev); border-left: 1px solid var(--line-strong);
+      z-index: 935; padding: clamp(24px, 4vw, 40px); overflow-y: auto;
+      display: flex; flex-direction: column; gap: 20px;
+      transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .case-drawer.open { transform: translateX(0); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(310px,1fr));
-      gap: 22px;
+    /* Command Palette */
+    .cmd-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(8px);
+      z-index: 940; display: none; align-items: flex-start; justify-content: center;
+      padding: min(14vh, 110px) 16px 16px;
     }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      backdrop-filter: blur(16px);
-      transition: border-color .25s, transform .25s;
+    .cmd-bg.open { display: flex; }
+    .cmd-box {
+      width: 100%; max-width: 520px; background: var(--bg-elev);
+      border: 1px solid var(--line-strong); overflow: hidden;
     }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-4px);
+    .cmd-in {
+      width: 100%; padding: 16px 18px; background: transparent; border: none;
+      border-bottom: 1px solid var(--line); color: var(--ink); outline: none; font-family: inherit; font-size: 0.98rem;
     }
-
-    .inp {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
+    .cmd-item {
+      width: 100%; padding: 12px 18px; background: transparent; border: none;
+      color: var(--ink); display: flex; justify-content: space-between; cursor: pointer; font-family: inherit;
     }
-
-    .inp:focus {
-      border-color: var(--primary);
-    }
-
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 5%;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      background: var(--bg-elevated);
-    }
+    .cmd-item:hover { background: var(--accent-soft); }
 
     .toast {
-      position: fixed;
-      top: 86px;
-      right: 24px;
-      z-index: 4000;
-      padding: 12px 18px;
-      border-radius: 10px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-hover);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
+      position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: var(--bg);
+      padding: 10px 20px; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; z-index: 960; opacity: 0; pointer-events: none; transition: all 0.25s ease;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.5rem,9vw,4rem);
-      }
-
-      .profile-card {
-        max-width: 520px;
-        width: 100%;
-        margin: auto;
-      }
+    @media (max-width: 960px) {
+      .hero { min-height: auto; padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 28px); }
+      .hero-top-grid, .stage-frame { grid-template-columns: 1fr; }
+      .timeline-grid, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .cap-row { grid-template-columns: 44px 1fr 64px; gap: 12px; }
+      .cap-detail { display: none; }
+      .top-nav { display: none; }
+      .hamburger-btn { display: inline-flex; }
+      .works-track { flex-direction: column; width: 100%; padding: 12px var(--gutter) 48px; }
+      .work-panel { width: 100%; }
     }
-
-    @media (max-width: 480px) {
-      .navbar {
-        padding: 0 4%;
-      }
-
-      .brand {
-        font-size: 15px;
-      }
-
-      .navbar .btn-primary {
-        padding: 9px 10px;
-        font-size: 11px;
-      }
-
-      .hero {
-        padding: 48px 5% 35px;
-      }
-
-      .profile-card img {
-        height: 330px;
-      }
-
-      .profile-meta {
-        padding: 15px;
-      }
-
-      .section {
-        padding: 45px 5%;
-      }
-
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 600px) {
+      .timeline-grid, .contact-grid { grid-template-columns: 1fr; }
+      #liveClock, .cmd-top-btn { display: none; }
+      .hero-h1 { font-size: clamp(2.5rem, 11.5vw, 3.6rem); }
+      .hero-portrait-wrap { width: min(220px, 72vw); }
+      .cap-row { grid-template-columns: 32px 1fr 48px; gap: 10px; padding: 18px 0; }
+      .cap-name { font-size: 1.35rem; }
+      .manifesto-text { font-size: clamp(1.75rem, 7.5vw, 2.5rem); }
+      .footer-big { font-size: clamp(2.2rem, 10.5vw, 3.2rem); }
+      .cube-stage { height: 220px; }
     }
   </style>
 </head>
-
 <body>
-  <canvas id="shaderCanvas"></canvas>
+  <canvas id="fluidCanvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true"></div>
 
-  <!-- NAVIGATION -->
-  <nav class="navbar">
-    <a href="#/home" class="brand" onclick="goPage('home');return false;">
-      <img
-        src="assets/obsidian-logo.png"
-        alt="Obsidian Tech"
-        style="width:32px;height:32px;border-radius:8px;object-fit:cover;"
-      />
-      <span>Ayan Shamsi<span style="color:var(--primary);">.</span></span>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; letter-spacing:0.12em;">AYAN SHAMSI — ARCHIVE 2026</div>
+    <div class="preloader-num" id="preloaderNum">00%</div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <img src="assets/obsidian-logo.png" alt="Obsidian Tech" />
+      <span>Ayan Shamsi</span>
     </a>
-
-    <div class="nav-links">
-      <a href="#/home" data-page="home" class="active" onclick="goPage('home');return false;">Home</a>
-      <a href="#/skills" data-page="skills" onclick="goPage('skills');return false;">Skills</a>
-      <a href="#/projects" data-page="projects" onclick="goPage('projects');return false;">Projects</a>
-      <a href="#/contact" data-page="contact" onclick="goPage('contact');return false;">Contact</a>
+    <nav class="top-nav" aria-label="Section Navigation">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#works">Works</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="top-meta">
+      <span id="liveClock" style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--ink-muted);"></span>
+      <button class="mono-btn cmd-top-btn" onclick="openCmd()">⌘K</button>
+      <button class="mono-btn" onclick="toggleTheme()">Theme</button>
+      <button class="mono-btn hamburger-btn" onclick="toggleDrawer(true)">Menu</button>
     </div>
+    <div class="scroll-line" id="scrollLine"></div>
+  </header>
 
-    <div style="display:flex;gap:10px;align-items:center;">
-      <button type="button" class="btn-ghost" onclick="toggleTheme()" id="themeBtn">Light</button>
-      <a href="obsidian-tech.html" class="btn-primary">Obsidian Tech &rarr;</a>
-    </div>
-  </nav>
+  <div class="drawer-bg" id="drawerBg" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <button class="mono-btn" style="align-self:flex-end;" onclick="toggleDrawer(false)">Close</button>
+    <a href="#manifesto" onclick="toggleDrawer(false)">Manifesto</a>
+    <a href="#works" onclick="toggleDrawer(false)">Selected Works</a>
+    <a href="#capabilities" onclick="toggleDrawer(false)">Capabilities</a>
+    <a href="#process" onclick="toggleDrawer(false)">Process</a>
+    <a href="#contact" onclick="toggleDrawer(false)">Contact</a>
+  </aside>
 
-  <!-- PAGE 1: HOME -->
-  <div class="page-view active" id="page-home">
-    <section class="hero">
-
+  <!-- 01. HERO -->
+  <section class="hero" id="top">
+    <div class="hero-top-grid">
       <div>
-        <span class="sec-kicker">
-          Founder of Obsidian Tech &bull; Creative Editor &amp; Developer
-        </span>
-
-        <h1>
-          Hello, I'm <span class="text-gradient">Ayan Shamsi.</span>
+        <div class="eyebrow">01 / Founder of Obsidian Tech</div>
+        <h1 class="hero-h1">
+          <span class="line-mask"><span class="line-inner hero-line">Architecting</span></span>
+          <span class="line-mask"><span class="line-inner hero-line"><em>intelligent</em></span></span>
+          <span class="line-mask"><span class="line-inner hero-line">web systems.</span></span>
         </h1>
+      </div>
+      <div class="hero-meta-col">
+        <div class="hero-portrait-wrap" data-cursor="AYAN">
+          <img src="assets/ayan-profile.jpg" alt="Ayan Shamsi" class="hero-portrait" />
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--ink-muted);">
+          [INDIA — GLOBAL REMOTE]<br/>UI DESIGNER • FULL-STACK &amp; EXE DEV
+        </div>
+      </div>
+    </div>
 
-        <p style="font-size:16.5px;color:var(--text-secondary);max-width:540px;margin-bottom:26px;">
-          Creative thinking. Practical building. I am a developer and digital creator building Android &amp; Windows applications, Web ERPs, APIs, AI tools, video edits, and Photoshop visuals.
+    <div class="hero-bottom-bar">
+      <p class="hero-lead">
+        I am <strong>Ayan Shamsi</strong>, Founder of <strong>Obsidian Tech</strong>. I design and engineer bespoke web platforms, native applications, executable tools, and AI ecosystems with tactile editorial precision.
+      </p>
+      <a href="#works" class="work-link magnetic-btn" data-cursor="SCROLL">Explore Selected Works ↓</a>
+    </div>
+  </section>
+
+  <!-- SVG Path Morphing Divider -->
+  <div style="width:100%; overflow:hidden; line-height:0; border-bottom:1px solid var(--line);" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="width:100%; height:48px; display:block;">
+      <path id="morphPath" d="M0,45 C360,90 1080,0 1440,45 L1440,90 L0,90 Z" fill="var(--bg-elev)" stroke="var(--accent)" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- 02. MANIFESTO & SPLIT-FLAP -->
+  <section class="section" id="manifesto">
+    <div class="eyebrow">02 / Philosophy</div>
+    <p class="manifesto-text reveal-up">
+      Software should never feel like a generic template. Every interface is an engineered artifact—balancing typographic clarity, physical scroll momentum, and real-time cloud intelligence.
+    </p>
+    <div class="flip-strip">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--ink-muted);">ACTIVE DISCIPLINE:</span>
+      <div class="flip-cells" id="flipBoard"></div>
+    </div>
+
+    <div class="cube-stage" id="cubeStage" data-cursor="DRAG 3D">
+      <canvas id="threeLab"></canvas>
+    </div>
+  </section>
+
+  <!-- 03. PINNED HORIZONTAL WORKS -->
+  <section class="works-pin-section" id="works">
+    <div class="works-header">
+      <div>
+        <div class="eyebrow">03 / Selected Works</div>
+        <h2 class="works-title">Flagship Platforms</h2>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:0.76rem; color:var(--ink-muted);">[03 LIVE SYSTEMS]</span>
+    </div>
+
+    <div class="works-track" id="worksTrack">
+      <article class="work-panel" data-cursor="CASE STUDY" onclick="openCase('obsidian')" style="cursor:pointer;">
+        <div>
+          <div class="work-num">PROJECT 01 / STUDIO</div>
+          <h3 class="work-name">Obsidian Tech</h3>
+          <p class="work-desc">My flagship technology company building next-generation web architectures, AI tooling, and bespoke digital experiences.</p>
+        </div>
+        <div class="work-foot">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--ink-muted);">WEBGL • BRAND • LIVE</span>
+          <a href="obsidian-tech.html" class="work-link" onclick="event.stopPropagation()">Visit Obsidian Tech →</a>
+        </div>
+      </article>
+
+      <article class="work-panel" data-cursor="CASE STUDY" onclick="openCase('ulrion')" style="cursor:pointer;">
+        <div>
+          <div class="work-num">PROJECT 02 / ARTIFICIAL INTELLIGENCE</div>
+          <h3 class="work-name">Ulrion AI</h3>
+          <p class="work-desc">An intelligent conversational assistant engineered for rapid problem-solving, research, and modern automated workflows.</p>
+        </div>
+        <div class="work-foot">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--ink-muted);">AI • ASSISTANT • WEB APP</span>
+          <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="work-link" onclick="event.stopPropagation()">Launch Ulrion AI ↗</a>
+        </div>
+      </article>
+
+      <article class="work-panel" data-cursor="CASE STUDY" onclick="openCase('campusiq')" style="cursor:pointer;">
+        <div>
+          <div class="work-num">PROJECT 03 / CLOUD INFRASTRUCTURE</div>
+          <h3 class="work-name">CampusIQ ERP</h3>
+          <p class="work-desc">Real-time Firebase Firestore campus management &amp; student ERP ecosystem built for multi-role academic operations.</p>
+        </div>
+        <div class="work-foot">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--ink-muted);">FIRESTORE • REAL-TIME</span>
+          <a href="portfolio.html" class="work-link" onclick="event.stopPropagation()">Open CampusIQ →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04. CAPABILITIES INDEX -->
+  <section class="section" id="capabilities">
+    <div class="eyebrow">04 / Capabilities Index</div>
+    <div class="cap-row reveal-up">
+      <span class="cap-idx">01</span>
+      <span class="cap-name">UI Designer</span>
+      <span class="cap-detail">Editorial typography, design systems, glassmorphism &amp; responsive layouts</span>
+      <span class="cap-pct">97%</span>
+    </div>
+    <div class="cap-row reveal-up">
+      <span class="cap-idx">02</span>
+      <span class="cap-name">Web, App &amp; Executable Dev</span>
+      <span class="cap-detail">Full-stack web apps, cross-platform applications &amp; native executable builds</span>
+      <span class="cap-pct">96%</span>
+    </div>
+    <div class="cap-row reveal-up">
+      <span class="cap-idx">03</span>
+      <span class="cap-name">Back-end Developer</span>
+      <span class="cap-detail">Firebase Firestore, Cloud Auth, real-time APIs &amp; scalable data architecture</span>
+      <span class="cap-pct">95%</span>
+    </div>
+    <div class="cap-row reveal-up">
+      <span class="cap-idx">04</span>
+      <span class="cap-name">AI &amp; Motion Engineering</span>
+      <span class="cap-detail">GSAP ScrollTrigger, Lenis momentum, WebGL shaders &amp; LLM integrations</span>
+      <span class="cap-pct">94%</span>
+    </div>
+    <div class="cap-row reveal-up">
+      <span class="cap-idx">05</span>
+      <span class="cap-name">Graphic Designer &amp; Photoshop</span>
+      <span class="cap-detail">Brand identity, Adobe Photoshop compositing, visual systems &amp; art direction</span>
+      <span class="cap-pct">96%</span>
+    </div>
+    <div class="cap-row reveal-up">
+      <span class="cap-idx">06</span>
+      <span class="cap-name">Video &amp; Photo Editor</span>
+      <span class="cap-detail">Cinematic color grading, motion cuts, retouching &amp; high-impact visual storytelling</span>
+      <span class="cap-pct">95%</span>
+    </div>
+  </section>
+
+  <!-- 05. PROCESS TIMELINE -->
+  <section class="section" id="process">
+    <div class="eyebrow">05 / How Obsidian Tech Ships</div>
+    <div class="timeline-grid">
+      <div class="milestone reveal-up">
+        <span class="milestone-step">STEP 01</span>
+        <h3>Research &amp; Brief</h3>
+        <p>Deconstructing the problem, user flows, and visual language before writing a single line of code.</p>
+      </div>
+      <div class="milestone reveal-up">
+        <span class="milestone-step">STEP 02</span>
+        <h3>System Architecture</h3>
+        <p>Designing clean backend schemas, Firestore rules, and modular frontend component trees.</p>
+      </div>
+      <div class="milestone reveal-up">
+        <span class="milestone-step">STEP 03</span>
+        <h3>Editorial Motion</h3>
+        <p>Tuning scroll inertia, typographic hierarchy, and tactile micro-interactions at 60 FPS.</p>
+      </div>
+      <div class="milestone reveal-up">
+        <span class="milestone-step">STEP 04</span>
+        <h3>Cross-Device QA</h3>
+        <p>Verifying fluid behavior across phones, tablets, Windows, and macOS before live release.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. SCROLL-SCRUBBED DEVICE STAGE -->
+  <section class="section stage-wrap">
+    <div class="eyebrow">06 / Ecosystem Launchpad</div>
+    <div class="stage-frame" id="stageFrame">
+      <div>
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:clamp(2.1rem,4.5vw,3.9rem); line-height:1; margin-bottom:14px;">
+          One studio. Three live platforms.
+        </h2>
+        <p style="color:var(--ink-muted); max-width:46ch;">
+          Jump directly into Obsidian Tech, launch Ulrion AI, or inspect CampusIQ ERP in production.
         </p>
-
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button type="button" class="btn-primary" onclick="goPage('projects')">
-            Explore My Projects &rarr;
-          </button>
-
-          <button type="button" class="btn-ghost" onclick="goPage('skills')">
-            Skills &amp; Craft
-          </button>
-
-          <a href="mailto:ayanshamsi99072@gmail.com" class="btn-ghost">
-            Get in Touch
-          </a>
-        </div>
       </div>
-
-      <!-- UPDATED GITHUB PROFILE IMAGE -->
-      <div class="profile-card">
-        <img
-          src="https://raw.githubusercontent.com/ayaaneditz0001-glitch/ayan_portfolio_/main/ayan-profile.jpg"
-          alt="Ayan Shamsi - Profile Photo"
-          loading="eager"
-          onerror="this.onerror=null;this.src='assets/ayan-profile.jpg';"
-        />
-
-        <div class="profile-meta">
-          <div>
-            <strong style="font-size:16px;display:block;">Ayan Shamsi</strong>
-            <span style="font-size:12.5px;color:var(--text-secondary);">
-              Founder &bull; Obsidian Tech
-            </span>
-          </div>
-
-          <span style="font-size:12px;font-weight:700;color:var(--emerald);">
-            Available for Projects
-          </span>
-        </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <a href="obsidian-tech.html" class="work-link" style="text-align:center;">Open Obsidian Tech →</a>
+        <a href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/" target="_blank" rel="noopener" class="work-link" style="text-align:center;">Launch Ulrion AI ↗</a>
+        <a href="portfolio.html" class="work-link" style="text-align:center;">View CampusIQ ERP →</a>
       </div>
+    </div>
+  </section>
 
-    </section>
-  </div>
-
-  <!-- PAGE 2: SKILLS -->
-  <div class="page-view" id="page-skills">
-    <section class="section">
-
-      <span class="sec-kicker">Capabilities</span>
-      <h2 style="font-size:34px;margin-bottom:28px;">
-        Technical &amp; Creative Skills
-      </h2>
-
-      <div class="grid-3">
-
-        <div class="card">
-          <h3 style="font-size:18px;margin-bottom:8px;">
-            Android &amp; App Development
-          </h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);">
-            Kotlin, Jetpack Compose Material 3, background JobScheduler services, and Cloud Firestore sync.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3 style="font-size:18px;margin-bottom:8px;">
-            Web &amp; Windows Software
-          </h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);">
-            Full-stack HTML/CSS/JS, Progressive Web Apps, REST APIs, and Windows desktop applications.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3 style="font-size:18px;margin-bottom:8px;">
-            Video, Photo &amp; Photoshop
-          </h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);">
-            Creative video editing, photography, Photoshop compositing, and modern UI/UX motion design.
-          </p>
-        </div>
-
+  <!-- 07. FOOTER & CONTACT -->
+  <footer class="footer-sec" id="contact">
+    <div class="eyebrow">07 / Initiate Contact</div>
+    <div class="footer-big">Let's build something <em style="font-style:italic; color:var(--accent); text-shadow:var(--accent-glow);">unforgettable</em>.</div>
+    <div class="contact-grid">
+      <button class="contact-btn" onclick="copyText('ayanshamsi99072@gmail.com', 'Email copied!')" data-cursor="COPY">
+        <span class="contact-label">Direct Email</span>
+        <span class="contact-val">ayanshamsi99072@gmail.com</span>
+      </button>
+      <button class="contact-btn" onclick="copyText('@obsidiantechofficial.01', 'Instagram handle copied!')" data-cursor="COPY">
+        <span class="contact-label">Instagram</span>
+        <span class="contact-val">@obsidiantechofficial.01</span>
+      </button>
+      <div class="contact-btn" style="cursor:default;">
+        <span class="contact-label">Company</span>
+        <span class="contact-val">Obsidian Tech • India</span>
       </div>
-    </section>
-  </div>
-
-  <!-- PAGE 3: PROJECTS -->
-  <div class="page-view" id="page-projects">
-    <section class="section">
-
-      <span class="sec-kicker">Portfolio</span>
-      <h2 style="font-size:34px;margin-bottom:28px;">
-        Featured Projects
-      </h2>
-
-      <div class="grid-3">
-
-        <div class="card">
-          <span class="sec-kicker">School OS</span>
-          <h3 style="font-size:20px;margin-bottom:8px;">CampusIQ ERP</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
-            Complete School Management ERP with 14 modules, 14 PDFs, Web Portal, and Android APK.
-          </p>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="portfolio.html" class="btn-primary">Showcase &rarr;</a>
-            <a href="index.html" class="btn-ghost">Live ERP &#8599;</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <span class="sec-kicker">Company</span>
-          <h3 style="font-size:20px;margin-bottom:8px;">Obsidian Tech</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
-            Technology brand founded by Ayan Shamsi showcasing software, AI tools, and digital products.
-          </p>
-          <a href="obsidian-tech.html" class="btn-primary">
-            Visit Obsidian Tech &rarr;
-          </a>
-        </div>
-
-        <div class="card">
-          <span class="sec-kicker">AI Platform</span>
-          <h3 style="font-size:20px;margin-bottom:8px;">Ulrion AI</h3>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
-            Next-generation AI assistant and workflow platform built under Obsidian Tech.
-          </p>
-          <a
-            href="https://ayaaneditz0001-glitch.github.io/ulrion-ai/"
-            target="_blank"
-            rel="noopener"
-            class="btn-primary"
-          >
-            Launch Ulrion AI &#8599;
-          </a>
-        </div>
-
-      </div>
-    </section>
-  </div>
-
-  <!-- PAGE 4: CONTACT -->
-  <div class="page-view" id="page-contact">
-    <section class="section">
-
-      <span class="sec-kicker">Connect</span>
-      <h2 style="font-size:34px;margin-bottom:24px;">
-        Contact Ayan Shamsi
-      </h2>
-
-      <div class="grid-2">
-
-        <div class="card">
-          <form
-            action="mailto:ayanshamsi99072@gmail.com"
-            method="post"
-            enctype="text/plain"
-            style="display:flex;flex-direction:column;gap:12px;"
-          >
-            <input type="text" name="name" class="inp" placeholder="Your Name" required />
-            <input type="email" name="email" class="inp" placeholder="Your Email" required />
-            <textarea name="message" class="inp" rows="4" placeholder="Your Message..." required></textarea>
-            <button type="submit" class="btn-primary" style="justify-content:center;">
-              Send Message &rarr;
-            </button>
-          </form>
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--text-secondary);">
-
-          <h3 style="font-size:18px;color:var(--text);">Direct Links</h3>
-
-          <div>
-            <strong style="color:var(--text);">Email:</strong>
-            <a href="mailto:ayanshamsi99072@gmail.com" style="color:var(--primary);text-decoration:none;">
-              ayanshamsi99072@gmail.com
-            </a>
-          </div>
-
-          <div>
-            <strong style="color:var(--text);">Company:</strong>
-            <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">
-              Obsidian Tech &rarr;
-            </a>
-          </div>
-
-          <div>
-            <strong style="color:var(--text);">Instagram:</strong>
-            <a
-              href="https://www.instagram.com/obsidiantechofficial.01/"
-              target="_blank"
-              rel="noopener"
-              style="color:var(--primary);text-decoration:none;"
-            >
-              @obsidiantechofficial.01 &#8599;
-            </a>
-          </div>
-
-          <div>
-            <strong style="color:var(--text);">GitHub Portfolio:</strong>
-            <a
-              href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/"
-              target="_blank"
-              rel="noopener"
-              style="color:var(--primary);text-decoration:none;"
-            >
-              GitHub Pages &#8599;
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    &copy; 2026 Ayan Shamsi &bull; Founder of
-    <a href="obsidian-tech.html" style="color:var(--primary);text-decoration:none;">
-      Obsidian Tech
-    </a>.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AYAN SHAMSI — ALL RIGHTS RESERVED</span>
+      <span id="scrollPct">SCROLL 00%</span>
+    </div>
   </footer>
 
+  <!-- Expandable Project Case Drawer -->
+  <div class="case-bg" id="caseBg" onclick="closeCase()"></div>
+  <aside class="case-drawer" id="caseDrawer" aria-label="Project Case Study">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="caseTag" style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--accent);"></span>
+      <button class="mono-btn" onclick="closeCase()">Close</button>
+    </div>
+    <h2 id="caseTitle" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2rem,4vw,3rem); font-weight:600; line-height:1;"></h2>
+    <p id="caseSummary" style="color:var(--ink-muted); font-size:0.96rem;"></p>
+    <div style="border-top:1px solid var(--line); padding-top:16px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-muted); margin-bottom:8px;">ARCHITECTURE &amp; STACK</div>
+      <p id="caseArch" style="font-size:0.92rem;"></p>
+    </div>
+    <a id="caseUrl" href="#" class="work-link" style="text-align:center; margin-top:auto;">Open Live Platform →</a>
+  </aside>
+
+  <!-- Quick Command Modal -->
+  <div class="cmd-bg" id="cmdBg" onclick="if(event.target===this) closeCmd()">
+    <div class="cmd-box">
+      <input id="cmdIn" class="cmd-in" type="text" placeholder="Jump to section or toggle theme..." oninput="filterCmds(this.value)" />
+      <div id="cmdList"></div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 
-  <!-- JAVASCRIPT -->
   <script>
-    const PAGES = ['home', 'skills', 'projects', 'contact'];
-
-    function goPage(p, up = true) {
-      const t = PAGES.includes(p) ? p : 'home';
-
-      document.querySelectorAll('.page-view').forEach(e =>
-        e.classList.remove('active')
-      );
-
-      document.getElementById('page-' + t).classList.add('active');
-
-      document.querySelectorAll('.nav-links a[data-page]').forEach(a =>
-        a.classList.toggle('active', a.getAttribute('data-page') === t)
-      );
-
-      if (up && location.hash !== '#/' + t) {
-        history.pushState(null, '', '#/' + t);
-      }
-
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    // Live IST Clock
+    function updateClock() {
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST';
     }
-
-    window.addEventListener('hashchange', () => {
-      const p = (location.hash || '').replace(/^#\/?/, '');
-      if (PAGES.includes(p)) goPage(p, false);
-    });
+    updateClock(); setInterval(updateClock, 15000);
 
     function toggleTheme() {
       const h = document.documentElement;
-
-      const n = h.getAttribute('data-theme') === 'dark'
-        ? 'light'
-        : 'dark';
-
-      h.setAttribute('data-theme', n);
-
-      document.getElementById('themeBtn').innerText =
-        n === 'dark' ? 'Light' : 'Dark';
-
-      document.querySelector('meta[name="theme-color"]')
-        .setAttribute('content', n === 'dark' ? '#030712' : '#f8fafc');
+      const next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      h.setAttribute('data-theme', next);
+      showToast(next === 'dark' ? 'Dark Neon Navy Mode' : 'Green & White Mode');
     }
-
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBg').classList.toggle('open', open);
+    }
+    function copyText(txt, msg) {
+      navigator.clipboard?.writeText(txt).then(() => showToast(msg)).catch(() => showToast(txt));
+    }
+    let tt;
     function showToast(m) {
-      const t = document.getElementById('toast');
-      t.innerText = m;
-      t.style.display = 'block';
-
-      setTimeout(() => {
-        t.style.display = 'none';
-      }, 2600);
+      const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+      clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // Animated WebGL background
-    (function initShader() {
-      const c = document.getElementById('shaderCanvas');
-      const gl = c.getContext('webgl') ||
-                 c.getContext('experimental-webgl');
-
-      if (!gl) return;
-
-      const sh = (tp, s) => {
-        const x = gl.createShader(tp);
-        gl.shaderSource(x, s);
-        gl.compileShader(x);
-        return x;
-      };
-
-      const p = gl.createProgram();
-
-      gl.attachShader(
-        p,
-        sh(
-          gl.VERTEX_SHADER,
-          'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
-        )
-      );
-
-      gl.attachShader(
-        p,
-        sh(
-          gl.FRAGMENT_SHADER,
-          'precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 uv=gl_FragCoord.xy/r;float w=sin(uv.x*3.+t*.35+cos(uv.y*2.4-t*.25));gl_FragColor=vec4(vec3(.012,.025,.07)+vec3(.14,.35,.88)*(.14+.1*w),1.);}'
-        )
-      );
-
-      gl.linkProgram(p);
-
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
-
-      gl.useProgram(p);
-
-      const b = gl.createBuffer();
-
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-
-      gl.bufferData(
-        gl.ARRAY_BUFFER,
-        new Float32Array([-1,-1,1,-1,-1,1,1,1]),
-        gl.STATIC_DRAW
-      );
-
-      const l = gl.getAttribLocation(p, 'p');
-
-      gl.enableVertexAttribArray(l);
-      gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-
-      const ut = gl.getUniformLocation(p, 't');
-      const ur = gl.getUniformLocation(p, 'r');
-
-      const rs = () => {
-        c.width = window.innerWidth;
-        c.height = window.innerHeight;
-        gl.viewport(0, 0, c.width, c.height);
-      };
-
-      rs();
-      window.addEventListener('resize', rs);
-
-      const st = performance.now();
-
-      function loop() {
-        gl.uniform1f(ut, (performance.now() - st) * .001);
-        gl.uniform2f(ur, c.width, c.height);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        requestAnimationFrame(loop);
+    // Split-Flap Role Ticker
+    (function () {
+      const roles = ['UI DESIGNER', 'WEB & APP DEV', 'EXECUTABLE DEV', 'BACK-END DEV', 'GRAPHIC DESIGNER', 'VIDEO & PHOTO EDITOR', 'PHOTOSHOP', 'OBSIDIAN TECH'];
+      const board = document.getElementById('flipBoard');
+      let i = 0;
+      function draw(word) {
+        board.innerHTML = '';
+        word.split('').forEach((c, idx) => {
+          const s = document.createElement('span');
+          s.className = 'flap flip'; s.textContent = c === ' ' ? '\u00A0' : c;
+          board.appendChild(s);
+          setTimeout(() => s.classList.remove('flip'), 40 + idx * 25);
+        });
       }
-
-      loop();
+      draw(roles[0]);
+      setInterval(() => { i = (i + 1) % roles.length; draw(roles[i]); }, 3000);
     })();
 
-    // Open the correct page when the website loads
-    document.addEventListener('DOMContentLoaded', () => {
-      const p = (location.hash || '').replace(/^#\/?/, '');
+    // Contextual Cursor Pill
+    const pill = document.getElementById('cursorPill');
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      pill.style.left = e.clientX + 'px';
+      pill.style.top = e.clientY + 'px';
+      pill.classList.add('visible');
+    });
+    document.querySelectorAll('[data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        pill.textContent = el.getAttribute('data-cursor');
+        pill.classList.add('labeled');
+      });
+      el.addEventListener('mouseleave', () => {
+        pill.textContent = '';
+        pill.classList.remove('labeled');
+      });
+    });
 
-      if (PAGES.includes(p)) {
-        goPage(p, false);
+    // Command Palette
+    const CMDS = [
+      { label: '01 / Hero', fn: () => location.hash = '#top' },
+      { label: '02 / Manifesto', fn: () => location.hash = '#manifesto' },
+      { label: '03 / Selected Works', fn: () => location.hash = '#works' },
+      { label: '04 / Capabilities', fn: () => location.hash = '#capabilities' },
+      { label: '05 / Process', fn: () => location.hash = '#process' },
+      { label: '07 / Contact', fn: () => location.hash = '#contact' },
+      { label: 'Toggle Theme', fn: () => toggleTheme() }
+    ];
+    function renderCmds(list) {
+      const el = document.getElementById('cmdList'); el.innerHTML = '';
+      list.forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'cmd-item'; b.textContent = item.label;
+        b.onclick = () => { closeCmd(); item.fn(); };
+        el.appendChild(b);
+      });
+    }
+    function openCmd() {
+      document.getElementById('cmdBg').classList.add('open');
+      const i = document.getElementById('cmdIn'); i.value = ''; renderCmds(CMDS);
+      setTimeout(() => i.focus(), 40);
+    }
+    function closeCmd() { document.getElementById('cmdBg').classList.remove('open'); }
+    function filterCmds(q) { renderCmds(CMDS.filter(c => c.label.toLowerCase().includes(q.toLowerCase()))); }
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      else if (e.key === 'Escape') { closeCmd(); toggleDrawer(false); }
+    });
+
+    // Lenis + GSAP ScrollTrigger Choreography
+    window.addEventListener('DOMContentLoaded', () => {
+      // Preloader animation
+      const numEl = document.getElementById('preloaderNum');
+      const pre = document.getElementById('preloader');
+      const counter = { val: 0 };
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(counter, {
+          val: 100, duration: 0.9, ease: 'power2.out',
+          onUpdate: () => { numEl.textContent = String(Math.round(counter.val)).padStart(2, '0') + '%'; },
+          onComplete: () => {
+            gsap.to(pre, {
+              yPercent: -100, duration: 0.75, ease: 'power4.inOut',
+              onComplete: () => pre.style.display = 'none'
+            });
+            gsap.from('.hero-line', { yPercent: 115, duration: 0.95, stagger: 0.1, ease: 'power4.out', delay: 0.15 });
+          }
+        });
+
+        // Lenis Smooth Scroll synced with GSAP
+        if (window.Lenis) {
+          const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Scroll Progress Bar & Percentage
+        window.addEventListener('scroll', () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0;
+          document.getElementById('scrollLine').style.width = pct + '%';
+          document.getElementById('scrollPct').textContent = 'SCROLL ' + String(pct).padStart(2, '0') + '%';
+        });
+
+        // Portrait Scale-Down Parallax
+        gsap.to('.hero-portrait', {
+          scale: 1.0,
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+
+        // Reveal-Up Sections
+        gsap.utils.toArray('.reveal-up').forEach(el => {
+          gsap.from(el, {
+            y: 36, opacity: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+          });
+        });
+
+        // Scroll-Driven Word Color Scrubbing on Manifesto
+        const mani = document.querySelector('.manifesto-text');
+        if (mani) {
+          const words = mani.textContent.trim().split(/\s+/);
+          mani.innerHTML = words.map(w => `<span class="m-word" style="opacity:0.22; transition:color 0.2s;">${w}</span>`).join(' ');
+          gsap.to('.m-word', {
+            opacity: 1, stagger: 0.04, ease: 'none',
+            scrollTrigger: { trigger: mani, start: 'top 80%', end: 'bottom 45%', scrub: true }
+          });
+        }
+
+        // Pinned Horizontal Works on Desktop (> 960px)
+        ScrollTrigger.matchMedia({
+          '(min-width: 961px)': function () {
+            const track = document.getElementById('worksTrack');
+            if (!track) return;
+            gsap.to(track, {
+              x: () => -(track.scrollWidth - window.innerWidth + 60),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.works-pin-section',
+                pin: true,
+                scrub: 1,
+                end: () => '+=' + (track.scrollWidth - window.innerWidth)
+              }
+            });
+          }
+        });
+
+        // Stage 3D Scrub
+        gsap.from('#stageFrame', {
+          rotateX: 12, scale: 0.93,
+          scrollTrigger: { trigger: '.stage-wrap', start: 'top 85%', end: 'center center', scrub: true }
+        });
+
+        // SVG Path Morphing on Scroll
+        gsap.to('#morphPath', {
+          attr: { d: 'M0,45 C360,0 1080,90 1440,45 L1440,90 L0,90 Z' },
+          ease: 'none',
+          scrollTrigger: { trigger: '#morphPath', start: 'top bottom', end: 'bottom top', scrub: 1 }
+        });
+      } else {
+        pre.style.display = 'none';
+      }
+
+      // Physics-Based Mouse Parallax (Spring Lerp)
+      const portrait = document.querySelector('.hero-portrait-wrap');
+      const heroTitle = document.querySelector('.hero-h1');
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        tx = (e.clientX / window.innerWidth - 0.5) * 24;
+        ty = (e.clientY / window.innerHeight - 0.5) * 24;
+      });
+      (function parallaxLoop() {
+        cx += (tx - cx) * 0.07;
+        cy += (ty - cy) * 0.07;
+        if (portrait) portrait.style.transform = `translate3d(${cx * 0.8}px, ${cy * 0.8}px, 0)`;
+        if (heroTitle) heroTitle.style.transform = `translate3d(${-cx * 0.35}px, ${-cy * 0.35}px, 0)`;
+        requestAnimationFrame(parallaxLoop);
+      })();
+
+      // Magnetic Button Micro-Interactions & 3D Card Tilt
+      document.querySelectorAll('.work-panel, .milestone').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = card.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      document.querySelectorAll('.work-link, .mono-btn').forEach(btn => {
+        btn.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.28;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+          btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+
+      // True Three.js WebGL Multi-Axis 3D Geometries (Cube + TorusKnot + Icosahedron)
+      const stage = document.getElementById('cubeStage');
+      const canvas3d = document.getElementById('threeLab');
+      if (stage && canvas3d && window.THREE) {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 100);
+        camera.position.z = 6.2;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
+
+        const amb = new THREE.AmbientLight(0xffffff, 0.75);
+        const p1 = new THREE.PointLight(0x38bdf8, 2.4, 30); p1.position.set(5, 4, 6);
+        const p2 = new THREE.PointLight(0xec4899, 2.2, 30); p2.position.set(-5, -3, 5);
+        scene.add(amb, p1, p2);
+
+        function makeFaceTex(label, c1, c2) {
+          const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
+          const ct = cv.getContext('2d');
+          const g = ct.createLinearGradient(0, 0, 256, 256);
+          g.addColorStop(0, c1); g.addColorStop(1, c2);
+          ct.fillStyle = g; ct.fillRect(0, 0, 256, 256);
+          ct.strokeStyle = 'rgba(255,255,255,0.6)'; ct.lineWidth = 6; ct.strokeRect(6, 6, 244, 244);
+          ct.fillStyle = '#ffffff'; ct.font = 'bold 28px "JetBrains Mono", monospace';
+          ct.textAlign = 'center'; ct.textBaseline = 'middle';
+          const lines = label.split('\n');
+          lines.forEach((ln, i) => ct.fillText(ln, 128, 128 + (i - (lines.length - 1) / 2) * 36));
+          return new THREE.CanvasTexture(cv);
+        }
+
+        const cubeMats = [
+          new THREE.MeshStandardMaterial({ map: makeFaceTex('WEB &\nAPP DEV', '#10b981', '#06b6d4'), roughness: 0.25, metalness: 0.35 }),
+          new THREE.MeshStandardMaterial({ map: makeFaceTex('EXE\nDEVELOPER', '#f59e0b', '#ef4444'), roughness: 0.25, metalness: 0.35 }),
+          new THREE.MeshStandardMaterial({ map: makeFaceTex('PHOTOSHOP', '#38bdf8', '#6366f1'), roughness: 0.25, metalness: 0.35 }),
+          new THREE.MeshStandardMaterial({ map: makeFaceTex('VIDEO &\nPHOTO EDIT', '#ec4899', '#a855f7'), roughness: 0.25, metalness: 0.35 }),
+          new THREE.MeshStandardMaterial({ map: makeFaceTex('UI\nDESIGNER', '#2563eb', '#06b6d4'), roughness: 0.25, metalness: 0.35 }),
+          new THREE.MeshStandardMaterial({ map: makeFaceTex('BACK-END\nDEV', '#7c3aed', '#ec4899'), roughness: 0.25, metalness: 0.35 })
+        ];
+        const cubeMesh = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.65, 1.65), cubeMats);
+
+        const knotMesh = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(0.68, 0.22, 100, 16),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x1d4ed8, emissiveIntensity: 0.35, roughness: 0.18, metalness: 0.75 })
+        );
+        knotMesh.position.x = -2.85;
+
+        const icoMesh = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.95, 0),
+          new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0x7c3aed, emissiveIntensity: 0.3, roughness: 0.2, metalness: 0.65, flatShading: true })
+        );
+        icoMesh.position.x = 2.85;
+
+        const group = new THREE.Group();
+        group.add(knotMesh, cubeMesh, icoMesh);
+
+        // Orbiting 3D Particle Field
+        const pCount = 160;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount; i++) {
+          pPos[i * 3] = (Math.random() - 0.5) * 11;
+          pPos[i * 3 + 1] = (Math.random() - 0.5) * 5;
+          pPos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.06, transparent: true, opacity: 0.85 });
+        const starField = new THREE.Points(pGeo, pMat);
+        group.add(starField);
+
+        scene.add(group);
+
+        function onResize3d() {
+          const w = stage.clientWidth, h = stage.clientHeight;
+          camera.aspect = w / h;
+          const isMobile = w < 640;
+          camera.position.z = isMobile ? 7.4 : 6.2;
+          knotMesh.position.x = isMobile ? -1.95 : -2.85;
+          icoMesh.position.x = isMobile ? 1.95 : 2.85;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+        onResize3d();
+        window.addEventListener('resize', onResize3d);
+
+        let dragging = false, lx = 0, ly = 0, vx = 0.008, vy = 0.012;
+        stage.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; stage.setPointerCapture?.(e.pointerId); });
+        stage.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lx, dy = e.clientY - ly;
+          cubeMesh.rotation.y += dx * 0.012; cubeMesh.rotation.x += dy * 0.012;
+          knotMesh.rotation.y += dx * 0.015; knotMesh.rotation.x += dy * 0.015;
+          icoMesh.rotation.y += dx * 0.015; icoMesh.rotation.x += dy * 0.015;
+          vx = dy * 0.002; vy = dx * 0.002;
+          lx = e.clientX; ly = e.clientY;
+        });
+        stage.addEventListener('pointerup', () => { dragging = false; });
+        stage.addEventListener('pointercancel', () => { dragging = false; });
+        stage.addEventListener('click', () => { vx += 0.04; vy += 0.06; });
+
+        (function animate3d() {
+          if (!dragging) {
+            cubeMesh.rotation.x += vx; cubeMesh.rotation.y += vy;
+            knotMesh.rotation.x += vx * 1.2 + 0.006; knotMesh.rotation.y += vy * 1.1;
+            icoMesh.rotation.x -= vx * 1.1; icoMesh.rotation.y += vy * 1.2 + 0.006;
+            starField.rotation.y += 0.0015;
+            vx *= 0.97; vy = vy * 0.97 + 0.0003;
+          }
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate3d);
+        })();
+      }
+
+      // Interactive Neon Navy WebGL Fluid Ripple Shader
+      const fc = document.getElementById('fluidCanvas');
+      const gl = fc && fc.getContext('webgl');
+      if (gl) {
+        function rsz() { fc.width = window.innerWidth; fc.height = window.innerHeight; gl.viewport(0, 0, fc.width, fc.height); }
+        rsz(); window.addEventListener('resize', rsz);
+        let mx = 0.5, my = 0.5;
+        window.addEventListener('pointermove', (e) => { mx = e.clientX / window.innerWidth; my = 1.0 - e.clientY / window.innerHeight; });
+        const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+        const fs = `
+          precision mediump float; uniform float t; uniform vec2 r; uniform vec2 m;
+          void main() {
+            vec2 uv = gl_FragCoord.xy / r;
+            float d = distance(uv, m);
+            float ripple = sin(d * 18.0 - t * 2.2) * exp(-d * 3.5);
+            float wave = sin(uv.x * 3.2 + t * 0.4) * cos(uv.y * 2.4 - t * 0.3);
+            vec3 navy = vec3(0.02, 0.06, 0.18);
+            vec3 neon = vec3(0.14, 0.39, 0.92);
+            vec3 col = mix(navy, neon, clamp(0.35 + 0.35 * wave + ripple * 0.45, 0.0, 1.0));
+            gl_FragColor = vec4(col * 0.65, 1.0);
+          }
+        `;
+        const comp = (tp, s) => { const sh = gl.createShader(tp); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, comp(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, comp(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(pr); gl.useProgram(pr);
+        const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        const lc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 2, gl.FLOAT, false, 0, 0);
+        const tl = gl.getUniformLocation(pr, 't'), rl = gl.getUniformLocation(pr, 'r'), ml = gl.getUniformLocation(pr, 'm');
+        (function draw(now) {
+          gl.uniform1f(tl, now * 0.001); gl.uniform2f(rl, fc.width, fc.height); gl.uniform2f(ml, mx, my);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(draw);
+        })(0);
       }
     });
+
+    // Expandable Project Case Drawer Data
+    const CASES = {
+      obsidian: {
+        tag: 'CASE 01 / OBSIDIAN TECH',
+        title: 'Obsidian Tech',
+        summary: 'Flagship technology studio founded by Ayan Shamsi, delivering high-velocity web platforms, AI tools, and editorial digital design.',
+        arch: 'Built with modular HTML5/CSS3 architecture, GPU-accelerated WebGL shaders, responsive cross-device grids, and Firebase Hosting.',
+        url: 'obsidian-tech.html',
+        ext: false
+      },
+      ulrion: {
+        tag: 'CASE 02 / ULRION AI',
+        title: 'Ulrion AI',
+        summary: 'Intelligent conversational AI assistant engineered for rapid problem-solving, research, and streamlined automated workflows.',
+        arch: 'Modern web client with real-time prompt orchestration, clean dark-mode UI, and fast edge delivery.',
+        url: 'https://ayaaneditz0001-glitch.github.io/ulrion-ai/',
+        ext: true
+      },
+      campusiq: {
+        tag: 'CASE 03 / CAMPUSIQ ERP',
+        title: 'CampusIQ ERP',
+        summary: 'Cloud-synced campus management & student ERP ecosystem handling attendance, classes, notifications, and multi-role access.',
+        arch: 'Firebase Firestore real-time listeners, hardened Firestore Security Rules, and multi-device web & mobile support.',
+        url: 'portfolio.html',
+        ext: false
+      }
+    };
+    function openCase(id) {
+      const c = CASES[id]; if (!c) return;
+      document.getElementById('caseTag').textContent = c.tag;
+      document.getElementById('caseTitle').textContent = c.title;
+      document.getElementById('caseSummary').textContent = c.summary;
+      document.getElementById('caseArch').textContent = c.arch;
+      const link = document.getElementById('caseUrl');
+      link.href = c.url;
+      link.target = c.ext ? '_blank' : '_self';
+      document.getElementById('caseDrawer').classList.add('open');
+      document.getElementById('caseBg').classList.add('open');
+    }
+    function closeCase() {
+      document.getElementById('caseDrawer').classList.remove('open');
+      document.getElementById('caseBg').classList.remove('open');
+    }
   </script>
 </body>
 </html>
