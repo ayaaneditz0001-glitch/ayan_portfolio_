@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#08080a" />
+  <link rel="canonical" href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:url" content="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" />
+  <meta name="color-scheme" content="dark light" />
   <title>Ayan Shamsi — Founder of Obsidian Tech | Software, AI &amp; Creative Portfolio</title>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Ayan Shamsi","url":"https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/","jobTitle":"Developer and Creative Designer","email":"mailto:ayanshamsi99072@gmail.com","sameAs":["https://github.com/ayaaneditz0001-glitch","https://www.instagram.com/obsidiantechofficial.01/"],"knowsAbout":["Android development","Web development","Backend APIs","UI/UX design","Video editing","Photo editing","Graphic design"],"worksFor":{"@type":"Organization","name":"Obsidian Tech"}}</script>
   <meta name="description" content="Personal portfolio of Ayan Shamsi, Founder of Obsidian Tech — Android, Web &amp; Executable Developer, Back-end Architect, UI Designer, and Video/Photo Editor." />
   <meta property="og:title" content="Ayan Shamsi — Founder of Obsidian Tech" />
   <meta property="og:description" content="Creative thinking. Practical building. Explore Altitude Campus ERP, Ulrion AI, Obsidian Tech, and creative design works." />
@@ -18,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       --bg: #08080a;
@@ -293,6 +299,21 @@
       .whatsapp-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 12px 15px; }
     }
 
+
+    .print-resume { display:none; }
+    @media print {
+      @page { margin: 16mm; }
+      body { background:#fff !important; color:#111 !important; font: 11pt/1.45 Arial,sans-serif !important; }
+      body > *:not(.print-resume) { display:none !important; }
+      .print-resume { display:block !important; color:#111 !important; max-width:none; }
+      .print-resume h1 { font-size:26pt; margin-bottom:4pt; }
+      .print-resume h2 { font-size:14pt; margin:16pt 0 5pt; border-bottom:1px solid #aaa; }
+      .print-resume p, .print-resume li { margin:4pt 0; }
+      .resume-note { margin-top:20pt !important; font-size:9pt; color:#555; }
+    }
+    @media (max-width: 960px) {
+      #capabilities .grid-3 { grid-template-columns:1fr; }
+    }
     /* Lightbox Modal */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); z-index: 930; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
@@ -342,6 +363,7 @@
     <div class="top-meta">
       <button class="mono-btn" id="sfxBtn" onclick="toggleSfx()">SFX: Off</button>
       <button class="mono-btn" onclick="toggleTheme()">Theme</button>
+      <button class="mono-btn" type="button" onclick="window.print()" aria-label="Print or save resume as PDF">Resume / Save PDF</button>
       <button class="mono-btn hamburger-btn" onclick="toggleDrawer(true)" aria-label="Open Menu">Menu</button>
     </div>
     <div class="scroll-line" id="scrollLine"></div>
@@ -356,6 +378,8 @@
     <a href="#services" onclick="toggleDrawer(false)">Services</a>
     <a href="#pricing" onclick="toggleDrawer(false)">Pricing</a>
     <a href="#projects" onclick="toggleDrawer(false)">Projects</a>
+    <a href="#case-studies" onclick="toggleDrawer(false)">Case Studies</a>
+    <a href="#feedback" onclick="toggleDrawer(false)">Feedback</a>
     <a href="#contact" onclick="toggleDrawer(false)">Contact</a>
   </aside>
 
@@ -534,6 +558,63 @@
     </div>
   </section>
 
+
+  <!-- 6. CASE STUDIES: project context without invented performance claims -->
+  <section class="section" id="case-studies">
+    <div class="eyebrow">Behind the Build</div>
+    <h2 class="sec-title">Selected Work, Explained</h2>
+    <p style="color:var(--ink-muted);max-width:70ch;margin-bottom:26px;">A closer look at the goals, decisions and features behind selected projects. Product status and capabilities are described honestly; live demos can be added as they become publicly available.</p>
+    <div class="grid-2">
+      <article class="card">
+        <div class="pill-row"><span class="pill">Education</span><span class="pill">ERP</span><span class="pill">Role-based UI</span></div>
+        <h3>P.M.S. Public School ERP</h3>
+        <p>A school-management platform concept focused on separate Admin, Teacher and Student experiences, with connected school workflows.</p>
+        <p><strong>Focus areas:</strong> role-based access, attendance, homework, circulars, parent communication and audit-friendly administration.</p>
+        <p><strong>Design priority:</strong> make everyday school tasks clear on mobile and desktop, while keeping permissions understandable.</p>
+      </article>
+      <article class="card">
+        <div class="pill-row"><span class="pill">AI</span><span class="pill">Android</span><span class="pill">Backend</span></div>
+        <h3>ULRION AI</h3>
+        <p>An original AI assistant project exploring a unified experience for chat, voice, vision, image generation and developer workflows.</p>
+        <p><strong>Focus areas:</strong> capability routing, model selection, API health checks, conversation experience and Android integration.</p>
+        <p><strong>Engineering priority:</strong> build a modular platform that can evolve beyond a single model provider.</p>
+      </article>
+      <article class="card">
+        <div class="pill-row"><span class="pill">Branding</span><span class="pill">Creative</span></div>
+        <h3>Obsidian Tech</h3>
+        <p>A personal technology and creative-services identity bringing development, interface design and digital content work under one brand.</p>
+        <p><strong>Focus areas:</strong> clear service presentation, consistent visual identity and a simple path for enquiries.</p>
+      </article>
+      <article class="card">
+        <div class="pill-row"><span class="pill">Web</span><span class="pill">Portfolio</span><span class="pill">UI/UX</span></div>
+        <h3>Personal Portfolio</h3>
+        <p>This website is itself an ongoing project: a responsive place to present selected work, explain services and make contact straightforward.</p>
+        <p><strong>Focus areas:</strong> responsive layout, accessible navigation, search metadata and lightweight enquiry flows.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. SKILL AREAS: capability groups, not arbitrary percentage ratings -->
+  <section class="section" id="capabilities">
+    <div class="eyebrow">What I Work With</div>
+    <h2 class="sec-title">A Practical Skill Set</h2>
+    <div class="grid-3">
+      <article class="card"><h3>Development</h3><p>Android applications, web interfaces, backend APIs and application integration.</p><div class="pill-row"><span class="pill">Android</span><span class="pill">Web</span><span class="pill">APIs</span><span class="pill">Backend</span></div></article>
+      <article class="card"><h3>Product &amp; Design</h3><p>Turning requirements into understandable screens, flows and responsive interfaces.</p><div class="pill-row"><span class="pill">UI Design</span><span class="pill">UX</span><span class="pill">Prototyping</span><span class="pill">Visual Systems</span></div></article>
+      <article class="card"><h3>Creative Production</h3><p>Visual content and design assets for personal projects, creators and small brands.</p><div class="pill-row"><span class="pill">Video Editing</span><span class="pill">Photo Editing</span><span class="pill">Graphic Design</span></div></article>
+    </div>
+  </section>
+
+  <!-- 8. FEEDBACK: no fabricated testimonials -->
+  <section class="section" id="feedback">
+    <div class="eyebrow">Trust &amp; Collaboration</div>
+    <h2 class="sec-title">Clear Work. Honest Communication.</h2>
+    <div class="grid-2">
+      <article class="card"><h3>How I Work</h3><p>Understand the requirement first, agree on scope and deliverables, share progress, then review the finished work together.</p></article>
+      <article class="card"><h3>Client Feedback</h3><p>This section is ready for genuine feedback. Testimonials will only be published with the reviewer’s permission; no sample or invented reviews are displayed.</p><a class="btn-secondary" href="#contact">Share project feedback →</a></article>
+    </div>
+  </section>
+
   <!-- 5. CONTACT -->
   <section class="section" id="contact">
     <div class="eyebrow">Get in Touch</div>
@@ -573,6 +654,17 @@
     </div>
   </section>
 
+
+  <section class="print-resume" aria-label="Printable resume">
+    <h1>Ayan Shamsi</h1>
+    <p><strong>Developer &amp; Creative Designer | Founder, Obsidian Tech</strong></p>
+    <p>Email: ayanshamsi99072@gmail.com | Portfolio: ayaaneditz0001-glitch.github.io/ayan_portfolio_/</p>
+    <h2>Profile</h2><p>Developer and creative designer interested in Android and web applications, backend APIs, UI/UX, graphic design, photo editing and video editing.</p>
+    <h2>Core Areas</h2><ul><li>Android and application development</li><li>Web development and responsive interfaces</li><li>Backend and API integration</li><li>UI/UX and interface design</li><li>Video, photo and graphic editing</li></ul>
+    <h2>Selected Projects</h2><ul><li><strong>ULRION AI:</strong> original AI assistant platform project.</li><li><strong>P.M.S. Public School ERP:</strong> school-management platform project.</li><li><strong>Obsidian Tech:</strong> technology and creative-services brand.</li></ul>
+    <h2>Contact</h2><p>WhatsApp: +91 73009 47762 | Instagram: @obsidiantechofficial.01</p>
+    <p class="resume-note">Use your browser’s Print dialog and choose “Save as PDF”. Add verified education, dates and project links before using this as a formal job-application CV.</p>
+  </section>
   <footer class="footer">
     <span>© 2026 Ayan Shamsi • Founder of Obsidian Tech.</span>
     <span>Built with Three.js, GSAP &amp; Lenis</span>
@@ -762,7 +854,7 @@
         document.getElementById('scrollLine').style.width = pct + '%';
 
         let cur = 'home';
-        ['home', 'about', 'skills', 'services', 'pricing', 'projects', 'contact'].forEach(id => {
+        ['home', 'about', 'skills', 'services', 'pricing', 'projects', 'case-studies', 'capabilities', 'feedback', 'contact'].forEach(id => {
           const el = document.getElementById(id);
           if (el && window.scrollY >= el.offsetTop - 140) cur = id;
         });
