@@ -320,6 +320,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -339,6 +340,7 @@
     <a href="#about" onclick="toggleDrawer(false)">About</a>
     <a href="#skills" onclick="toggleDrawer(false)">Skills</a>
     <a href="#services" onclick="toggleDrawer(false)">Services</a>
+    <a href="#pricing" onclick="toggleDrawer(false)">Pricing</a>
     <a href="#projects" onclick="toggleDrawer(false)">Projects</a>
     <a href="#contact" onclick="toggleDrawer(false)">Contact</a>
   </aside>
@@ -442,6 +444,19 @@
       <article class="card"><h3>Graphic &amp; Photo Design</h3><p>Social media creatives, posters, thumbnails, photo retouching, and visual assets for brands.</p><div class="pill-row"><span class="pill">Posters</span><span class="pill">Thumbnails</span><span class="pill">Photo Editing</span></div><a class="btn-secondary" href="mailto:ayanshamsi99072@gmail.com?subject=Graphic%20Design%20Enquiry">Request a Quote →</a></article>
       <article class="card"><h3>Backend &amp; API Work</h3><p>Project-specific API integration, backend features, and data-connected application workflows.</p><div class="pill-row"><span class="pill">REST APIs</span><span class="pill">Integration</span><span class="pill">Backend</span></div><a class="btn-secondary" href="mailto:ayanshamsi99072@gmail.com?subject=Backend%20Project%20Enquiry">Request a Quote →</a></article>
     </div>
+  </section>
+
+
+  <section class="section" id="pricing">
+    <div class="eyebrow">Transparent Starting Rates</div>
+    <h2 class="sec-title">Simple Pricing to Get Started</h2>
+    <p style="color:var(--ink-muted);max-width:68ch;margin-bottom:26px;">These are introductory estimates in INR, not fixed quotes. Final pricing depends on the scope, features, content, and delivery timeline. I’ll confirm the total before starting any work.</p>
+    <div class="grid-3">
+      <article class="card"><div class="eyebrow">Creative</div><h3>Design &amp; Editing</h3><p style="font-size:1.8rem;color:var(--accent);font-weight:700;">From ₹299</p><p>Posters, thumbnails, photo edits, and short-form video edits. Larger or multi-asset packages are quoted separately.</p><a class="btn-secondary" href="mailto:ayanshamsi99072@gmail.com?subject=Design%20and%20Editing%20Quote">Enquire →</a></article>
+      <article class="card"><div class="eyebrow">Design + Build</div><h3>Website &amp; UI/UX</h3><p style="font-size:1.8rem;color:var(--accent);font-weight:700;">From ₹1,499</p><p>Portfolio pages, landing pages, business websites, wireframes, and interface design. Hosting or paid services are separate if needed.</p><a class="btn-secondary" href="mailto:ayanshamsi99072@gmail.com?subject=Website%20or%20UIUX%20Quote">Enquire →</a></article>
+      <article class="card"><div class="eyebrow">Development</div><h3>Apps &amp; Backend</h3><p style="font-size:1.8rem;color:var(--accent);font-weight:700;">Custom Quote</p><p>Android apps, APIs, dashboards, and integrations are estimated after discussing features and technical requirements.</p><a class="btn-secondary" href="mailto:ayanshamsi99072@gmail.com?subject=App%20or%20Backend%20Quote">Enquire →</a></article>
+    </div>
+    <p style="color:var(--ink-muted);font-size:.82rem;margin-top:16px;">No hidden charges: third-party subscriptions, hosting, domains, and other paid tools are discussed separately before purchase.</p>
   </section>
 
   <!-- 4. PROJECTS & CREATIVE SHOWCASE -->
@@ -725,7 +740,7 @@
         document.getElementById('scrollLine').style.width = pct + '%';
 
         let cur = 'home';
-        ['home', 'about', 'skills', 'services', 'projects', 'contact'].forEach(id => {
+        ['home', 'about', 'skills', 'services', 'pricing', 'projects', 'contact'].forEach(id => {
           const el = document.getElementById(id);
           if (el && window.scrollY >= el.offsetTop - 140) cur = id;
         });
