@@ -310,6 +310,11 @@
     @media (max-width: 767px) {
       #themeToggle { width:34px;height:34px; }
     }
+    .noise-overlay, #cursor-spotlight, .neon-glow { display:none !important; }
+    .bg-grid { background-image:none; }
+    .text-gradient-accent { animation:none; background-size:100% 100%; }
+    .bento-card { transform-style:flat; will-change:auto; }
+    .bento-card::before { display:none; }
   </style>
 </head>
 <body class="relative min-h-screen bg-grid selection:bg-brand-500 selection:text-white">
@@ -334,7 +339,7 @@
           A
         </div>
         <div class="leading-tight">
-          <span class="font-display font-semibold text-sm tracking-wide text-white block">Ayan Studio</span>
+          <span class="font-display font-semibold text-sm tracking-wide text-white block">Ayan Shamsi</span>
           <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 hidden sm:block">Obsidian Tech</span>
         </div>
         <span class="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -344,9 +349,9 @@
       </a>
 
       <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-zinc-400">
+        <a href="#about" class="nav-link hover:text-white transition-colors duration-200 interactive">About</a>
         <a href="#work" class="nav-link hover:text-white transition-colors duration-200 interactive">Work</a>
-        <a href="#capabilities" class="nav-link hover:text-white transition-colors duration-200 interactive">Capabilities</a>
-        <a href="#journey" class="nav-link hover:text-white transition-colors duration-200 interactive">Journey</a>
+        <a href="#skills" class="nav-link hover:text-white transition-colors duration-200 interactive">Skills</a>
         <a href="#contact" class="nav-link hover:text-white transition-colors duration-200 interactive">Contact</a>
       </div>
 
@@ -387,11 +392,11 @@
         </div>
 
         <h1 class="hero-enter hero-delay-2 text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.06] mb-6">
-          Ideas into interfaces. <span class="text-gradient-accent">Code into experiences.</span>
+          I build digital products. <span class="text-gradient-accent">And shape how they feel.</span>
         </h1>
 
         <p class="hero-enter hero-delay-3 text-base sm:text-lg text-zinc-400 max-w-xl font-normal mb-8 leading-relaxed">
-          I’m <span class="text-white font-semibold">Ayan Shamsi</span> — a developer and creative designer who likes working at the intersection of software and visuals. I build apps, websites and backend features, shape user interfaces, and create photo and video content. My focus is simple: make ideas useful, clear and enjoyable to use.
+          I’m <span class="text-white font-semibold">Ayan Shamsi</span>, an independent developer and visual designer. I work across app and web development, backend APIs, interface design, and photo and video editing. Most of my learning happens by building products of my own, testing ideas and improving the details.
         </p>
 
         <div class="hero-enter hero-delay-4 flex flex-wrap items-center gap-4">
@@ -448,25 +453,27 @@
     </div>
   </section>
 
-  <!-- Infinite Marquee Strip -->
-  <div class="w-full overflow-hidden border-y border-white/10 bg-white/[0.02] py-4 my-8 relative z-10">
-    <div class="flex whitespace-nowrap animate-marquee text-xs font-mono uppercase tracking-[0.2em] text-zinc-400">
-      <div class="flex items-center gap-10 pr-10">
-        <span>App Development</span><span class="text-violet-400">✦</span>
-        <span>UI / UX Design</span><span class="text-pink-400">✦</span>
-        <span>Backend Systems</span><span class="text-amber-400">✦</span>
-        <span>Web Development</span><span class="text-violet-400">✦</span>
-        <span>Video & Photo</span><span class="text-pink-400">✦</span>
-        <span>Graphic Design</span><span class="text-amber-400">✦</span>
+  <section id="about" class="py-20 px-6 max-w-6xl mx-auto z-10 relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-4 reveal">
+        <span class="text-xs uppercase tracking-widest text-violet-400 font-semibold font-mono">01 / About</span>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-3 leading-tight">A builder who cares about the details.</h2>
       </div>
-      <div class="flex items-center gap-10 pr-10">
-        <span>App Development</span><span class="text-violet-400">✦</span>
-        <span>UI / UX Design</span><span class="text-pink-400">✦</span>
-        <span>Backend Systems</span><span class="text-amber-400">✦</span>
-        <span>Web Development</span><span class="text-violet-400">✦</span>
-        <span>Video & Photo</span><span class="text-pink-400">✦</span>
-        <span>Graphic Design</span><span class="text-amber-400">✦</span>
+      <div class="lg:col-span-8 reveal reveal-delay-1">
+        <p class="text-lg sm:text-xl text-zinc-200 leading-relaxed mb-6">I enjoy turning a rough idea into something people can actually use. My work moves between software and visual design: planning an app, connecting its backend, refining the interface, or creating the visuals around it.</p>
+        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-3xl mb-8">I’m currently focused on independent projects including ULRION AI and Altitude Campus ERP, while developing my skills through hands-on building and creative practice. I value clear structure, useful features, thoughtful design and honest progress over flashy claims.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 pt-6">
+          <div><div class="text-sm font-semibold text-white mb-1">Build</div><p class="text-xs text-zinc-500 leading-relaxed">Turn product ideas into app, web and backend features.</p></div>
+          <div><div class="text-sm font-semibold text-white mb-1">Design</div><p class="text-xs text-zinc-500 leading-relaxed">Make interfaces clear, consistent and comfortable to use.</p></div>
+          <div><div class="text-sm font-semibold text-white mb-1">Create</div><p class="text-xs text-zinc-500 leading-relaxed">Bring ideas to life through photo, video and visual content.</p></div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <div class="w-full border-y border-white/10 py-5 my-6 relative z-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap gap-x-8 gap-y-3 text-xs sm:text-sm text-zinc-400">
+      <span>App & Web Development</span><span>Backend APIs</span><span>UI / UX</span><span>Photo & Video Editing</span>
     </div>
   </div>
 
@@ -492,7 +499,7 @@
         <div>
           <div class="flex items-center justify-between mb-5">
             <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">ULRION / AETHER</span>
-            <span class="text-xs font-mono text-zinc-500">01 · AI PLATFORM</span>
+            <span class="text-xs font-mono text-zinc-500">IN DEVELOPMENT</span>
           </div>
 
           <!-- Dribbble-style Mini UI Showcase Preview -->
@@ -530,7 +537,7 @@
 
           <h3 class="text-2xl sm:text-4xl font-display font-bold text-white mb-2.5 group-hover:text-violet-300 transition-colors">ULRION AI</h3>
           <p class="text-sm text-zinc-300 leading-relaxed mb-6">
-            A personal AI platform project exploring how chat, voice and visual tools can work together in one assistant. I’m developing its product experience, Android app and API-backed features.
+            A personal AI assistant project exploring chat, voice and visual tools in one product. My work includes the product experience, Android app and API-backed features. The platform is in active development.
           </p>
         </div>
 
@@ -557,7 +564,7 @@
         <div>
           <div class="flex items-center justify-between mb-5">
             <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">ALTITUDE CAMPUS</span>
-            <span class="text-xs font-mono text-zinc-500">02 · EDUCATION ERP</span>
+            <span class="text-xs font-mono text-zinc-500">IN DEVELOPMENT</span>
           </div>
 
           <!-- Interactive Role Switcher Mini Preview -->
@@ -585,7 +592,7 @@
 
           <h3 class="text-2xl sm:text-3xl font-display font-bold text-white mb-2.5 group-hover:text-sky-300 transition-colors">Altitude Campus ERP</h3>
           <p class="text-sm text-zinc-300 leading-relaxed mb-6">
-            A connected school-management project designed around the different day-to-day needs of administrators, teachers and students. The work brings role-based screens and school workflows into one coordinated experience.
+            A school-management platform shaped around the daily needs of administrators, teachers and students. I’m working on distinct role-based experiences and connected school workflows. The project is in development.
           </p>
         </div>
 
@@ -611,11 +618,11 @@
         <div class="max-w-xl">
           <div class="flex items-center gap-3 mb-4">
             <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">OBSIDIAN TECH</span>
-            <span class="text-xs font-mono text-zinc-500">03 · CREATIVE TECHNOLOGY</span>
+            <span class="text-xs font-mono text-zinc-500">PERSONAL BRAND</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-display font-bold text-white mb-2 group-hover:text-fuchsia-300 transition-colors">Obsidian Tech</h3>
           <p class="text-sm text-zinc-300 leading-relaxed mb-5">
-            The name behind my independent work in technology and design. Obsidian Tech is where I bring software ideas, interface design and digital creativity together.
+            My independent creative and technology identity. Obsidian Tech brings together my software projects, interface experiments and visual content work.
           </p>
           <div class="flex flex-wrap gap-2 mb-5">
             <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/5 border border-white/10 text-zinc-300">Brand identity</span>
@@ -653,11 +660,11 @@
   </section>
 
   <!-- Capabilities Section -->
-  <section id="capabilities" class="py-16 px-6 max-w-6xl mx-auto z-10 relative">
+  <section id="skills" class="py-16 px-6 max-w-6xl mx-auto z-10 relative">
     <div class="reveal mb-10">
       <span class="text-xs uppercase tracking-widest text-violet-400 font-semibold font-mono">02 / What I Work On</span>
-      <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-2">Capabilities, not buzzwords.</h2>
-      <p class="text-sm text-zinc-400 max-w-xl mt-2">From building the product to shaping how it looks and feels, these are the areas I work across.</p>
+      <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-2">Skills I put into practice.</h2>
+      <p class="text-sm text-zinc-400 max-w-xl mt-2">A practical mix of software development and visual work. I focus on applying these skills in projects rather than listing tools without context.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -668,7 +675,7 @@
           </div>
           <span class="text-xs font-mono text-zinc-500">01 / SOFTWARE</span>
         </div>
-        <h3 class="text-xl font-display font-bold text-white mb-2">Apps that feel considered</h3>
+        <h3 class="text-xl font-display font-bold text-white mb-2">App & Web Development</h3>
         <p class="text-sm text-zinc-400 leading-relaxed">Building Android and web experiences, connecting screens to real product flows, and making interfaces work across different screen sizes.</p>
       </div>
 
@@ -679,7 +686,7 @@
           </div>
           <span class="text-xs font-mono text-zinc-500">02 / SYSTEMS</span>
         </div>
-        <h3 class="text-xl font-display font-bold text-white mb-2">Backend that connects it</h3>
+        <h3 class="text-xl font-display font-bold text-white mb-2">Backend & APIs</h3>
         <p class="text-sm text-zinc-400 leading-relaxed">Working with APIs, backend services and data flow so the features people see in an app can communicate and work together.</p>
       </div>
 
@@ -690,7 +697,7 @@
           </div>
           <span class="text-xs font-mono text-zinc-500">03 / EXPERIENCE</span>
         </div>
-        <h3 class="text-xl font-display font-bold text-white mb-2">Interfaces with purpose</h3>
+        <h3 class="text-xl font-display font-bold text-white mb-2">UI / UX Design</h3>
         <p class="text-sm text-zinc-400 leading-relaxed">Planning screen layouts, visual hierarchy and reusable design patterns—with attention to clarity, consistency and ease of use.</p>
       </div>
 
@@ -701,18 +708,33 @@
           </div>
           <span class="text-xs font-mono text-zinc-500">04 / CREATIVE</span>
         </div>
-        <h3 class="text-xl font-display font-bold text-white mb-2">Visuals with a point of view</h3>
-        <p class="text-sm text-zinc-400 leading-relaxed">Editing photos and videos, creating graphics and developing visual content for digital platforms and creative projects.</p>
+        <h3 class="text-xl font-display font-bold text-white mb-2">Photo, Video & Graphics</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Editing photos and videos, working with Photoshop and creating visual content for digital platforms and creative projects.</p>
       </div>
     </div>
+
+    <div class="reveal mt-8 rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-7">
+      <div class="text-xs font-mono uppercase tracking-widest text-violet-400 mb-2">Tools & working environment</div>
+      <h3 class="text-lg font-display font-semibold text-white mb-2">A practical working toolkit</h3>
+      <p class="text-xs text-zinc-500 leading-relaxed mb-5">Platforms used across my development and design projects. This is a working toolkit, not a claim of mastery in every area.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-2 rounded-lg border border-white/10 text-xs text-zinc-300">Android Studio</span>
+        <span class="px-3 py-2 rounded-lg border border-white/10 text-xs text-zinc-300">GitHub</span>
+        <span class="px-3 py-2 rounded-lg border border-white/10 text-xs text-zinc-300">Render</span>
+        <span class="px-3 py-2 rounded-lg border border-white/10 text-xs text-zinc-300">Neon / PostgreSQL</span>
+        <span class="px-3 py-2 rounded-lg border border-white/10 text-xs text-zinc-300">Google Colab</span>
+        <span class="px-3 py-2 rounded-lg border border-white/10 text-xs text-zinc-300">Photoshop</span>
+      </div>
+    </div>
+
   </section>
 
   <!-- Working Journey Section -->
   <section id="journey" class="py-16 px-6 max-w-6xl mx-auto z-10 relative">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5 reveal">
-        <span class="text-xs uppercase tracking-widest text-violet-400 font-semibold font-mono">03 / My Working Journey</span>
-        <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-2 mb-4">Build. Test. Improve.</h2>
+        <span class="text-xs uppercase tracking-widest text-violet-400 font-semibold font-mono">04 / How I Work</span>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-2 mb-4">A practical way of working.</h2>
         <p class="text-sm text-zinc-400 leading-relaxed">
           I learn by taking ideas beyond the sketch: building a working version, finding what needs improvement and refining it through practice.
         </p>
@@ -757,9 +779,9 @@
     <div class="glass-panel bento-card reveal rounded-3xl p-8 sm:p-12 border border-violet-500/30 bg-gradient-to-br from-violet-950/40 via-zinc-900/70 to-black/80 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6">
         <span class="text-xs uppercase tracking-widest text-violet-300 font-semibold font-mono">Have something in mind?</span>
-        <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-3 mb-4 leading-tight">Have an idea? Let’s build it thoughtfully.</h2>
+        <h2 class="text-3xl sm:text-5xl font-display font-bold text-white mt-3 mb-4 leading-tight">Let’s talk about what you’re building.</h2>
         <p class="text-sm text-zinc-300 mb-7 max-w-md">
-          For a project, a collaboration or just a question, send me a note. Share the idea and what you’re hoping to make.
+          If you have a project idea, a design or development opportunity, or simply want to connect, send me a message with a little context.
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="mailto:ayanshamsi99072@gmail.com" class="btn-shimmer magnetic interactive inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-all">
