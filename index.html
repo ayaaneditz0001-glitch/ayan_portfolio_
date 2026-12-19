@@ -330,6 +330,88 @@
     .bento-card { transform-style:flat; will-change:auto; }
     .bento-card::before { display:none; }
   </style>
+
+  <!-- Portfolio refinement: preserve the existing identity and content; improve hierarchy, spacing and responsiveness. -->
+  <style id="portfolio-upgrade-v1">
+    :root {
+      --portfolio-accent: #a78bfa;
+      --portfolio-bg: #09090c;
+      --portfolio-panel: rgba(22,22,30,.78);
+      --portfolio-line: rgba(255,255,255,.10);
+    }
+    html { scroll-padding-top: 110px; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; letter-spacing: -.012em; }
+    section[id] { scroll-margin-top: 105px; }
+    #navbar { top: 14px; padding-left: 14px; padding-right: 14px; }
+    #navbar nav { max-width: 1120px; padding: 13px 22px; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content:""; position:absolute; left:0; right:100%; bottom:-7px;
+      height:1px; background:#a78bfa; transition:right .25s ease;
+    }
+    .nav-link:hover::after { right:0; }
+    #home { min-height: min(790px, 92vh); display:flex; align-items:center; padding-top:145px; }
+    #home h1 { max-width:850px; font-size:clamp(2.8rem,6.4vw,5.7rem); line-height:1.04; letter-spacing:-.075em; }
+    #home .text-gradient-accent { background-image:linear-gradient(110deg,#c4b5fd 5%,#a78bfa 48%,#e9a8d8 100%); }
+    #home img { border-radius:30px; border:1px solid rgba(255,255,255,.13); }
+    #home .hero-enter { animation-duration:.75s; }
+    section:not(#home) { padding-top:clamp(4.5rem,8vw,7rem); padding-bottom:clamp(4.5rem,8vw,7rem); }
+    section:not(#home) h2 { letter-spacing:-.055em; }
+    .glass-panel {
+      background:rgba(19,19,26,.76);
+      border-color:rgba(255,255,255,.085);
+      box-shadow:0 12px 36px rgba(0,0,0,.18);
+      backdrop-filter:blur(14px);
+    }
+    .glass-panel:hover {
+      border-color:rgba(167,139,250,.38);
+      box-shadow:0 18px 42px rgba(0,0,0,.25);
+    }
+    .bento-card:hover { transform:translateY(-3px); }
+    #work .project-card { min-height:100%; }
+    #work .project-card h3 { letter-spacing:-.035em; }
+    #work .project-card .rounded-2xl { border-radius:18px; }
+    #work .filter-btn { padding:9px 15px; }
+    #skills .glass-panel { min-height:220px; }
+    #journey .glass-panel { box-shadow:none; }
+    #contact .glass-panel { border-radius:26px; }
+    #contact a[href^="mailto:"], #contact button { min-height:46px; }
+    footer { padding-bottom:34px; }
+    a, button { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:2px solid #a78bfa; outline-offset:4px; border-radius:5px; }
+    html[data-theme="light"] {
+      --portfolio-panel:rgba(255,255,255,.88);
+      --portfolio-line:rgba(28,31,50,.13);
+    }
+    html[data-theme="light"] .glass-panel {
+      background:rgba(255,255,255,.88);
+      border-color:rgba(28,31,50,.12);
+      box-shadow:0 12px 34px rgba(30,35,70,.07);
+    }
+    html[data-theme="light"] .glass-panel:hover {
+      box-shadow:0 16px 38px rgba(30,35,70,.11);
+    }
+    html[data-theme="light"] #navbar nav { background:rgba(255,255,255,.88); }
+    html[data-theme="light"] #home img { border-color:rgba(28,31,50,.15); }
+    @media (max-width:767px) {
+      #navbar { top:8px; }
+      #navbar nav { padding:10px 13px; }
+      #home { min-height:auto; padding-top:125px; padding-bottom:65px; }
+      #home h1 { font-size:clamp(2.55rem,11vw,4rem); line-height:1.08; letter-spacing:-.065em; }
+      #home .grid { gap:2.2rem; }
+      #home img { max-width:290px; }
+      section:not(#home) { padding-top:4.3rem; padding-bottom:4.3rem; }
+      #work .project-card { padding:21px; }
+      #contact .glass-panel { padding:25px 20px; }
+      #contact .glass-panel a { gap:12px; flex-wrap:wrap; }
+      #contact .glass-panel a span:last-child { overflow-wrap:anywhere; text-align:right; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #home .hero-enter { animation:none; opacity:1; }
+      .glass-panel,.nav-link::after { transition:none; }
+    }
+  </style>
+
 </head>
 <body class="relative min-h-screen bg-grid selection:bg-brand-500 selection:text-white">
 
