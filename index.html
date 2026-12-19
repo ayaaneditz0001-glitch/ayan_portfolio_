@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <title>Ayan Shamsi | Developer & Creative Designer</title>
   <meta name="description" content="Ayan Shamsi’s portfolio — app, Android, backend and web development, UI/UX and creative design.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -583,7 +586,7 @@
         <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">Focus & Deliverables</div>
         <ul id="modalHighlights" class="space-y-1.5 text-xs text-zinc-300"></ul>
       </div>
-      <a id="modalLink" href="#" target="_blank" rel="noopener" class="btn-shimmer w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+      <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-shimmer w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
         <span>Open Project</span>
         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
       </a>
@@ -787,7 +790,13 @@
       document.getElementById('modalTag').textContent = data.tag;
       document.getElementById('modalTitle').textContent = data.title;
       document.getElementById('modalDesc').textContent = data.desc;
-      document.getElementById('modalHighlights').innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+      const highlightsList = document.getElementById('modalHighlights');
+      highlightsList.replaceChildren();
+      data.highlights.forEach((item) => {
+        const listItem = document.createElement('li');
+        listItem.textContent = item;
+        highlightsList.appendChild(listItem);
+      });
       document.getElementById('modalLink').href = data.link;
       document.getElementById('caseModal').classList.add('open');
     }
